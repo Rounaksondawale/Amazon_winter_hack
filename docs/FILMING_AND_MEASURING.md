@@ -108,3 +108,72 @@ then **Lambda -> `recipe_agent` -> Code -> Upload from -> .zip file**.
 - No similar row: the usual estimate from the video, as before.
 
 These amounts are for her kitchen only. A different cook needs a new file.
+
+## Part 3: Reference photos (shown to the AI with every clip)
+
+Photos of her own spoons, bowls and dishes help the AI judge amounts and what
+"thick" looks like in her kitchen. Use **at most 8**: each photo adds cost to every
+clip.
+
+### What to photograph
+Use the same camera, the same light and the same plain background for all of them.
+Hold each item from above, with the measuring spoon or cup next to it for size.
+
+| # | Photo | Why |
+|---|---|---|
+| 1 | Her everyday spoon, empty, next to a measuring teaspoon and tablespoon | Shows how big her spoon is |
+| 2 | Her spoon with 1/4 tsp of powder (cardamom if you have it) | Fill level |
+| 3 | Her spoon with 1 tsp of the same powder | Fill level |
+| 4 | Her spoon with 1 tbsp of ghee | Fill level |
+| 5 | Her small bowl filled the way she normally does, next to a measuring cup | Size of her bowl |
+| 6 | Her cup filled the way she normally does, next to a measuring cup | Size of her cup |
+| 7 | The dish when it is `thick` (for halwa: after the milk is absorbed) | What her "thick" looks like |
+| 8 | The dish when it is `very_thick` (for halwa: ready to serve) | What her "ready" looks like |
+
+Weigh or measure what is in each one, so that the label is true.
+
+### Make the photos small
+Photos from a phone are too big. Open each one in **Paint**, choose **Resize**, set
+the width to **800 pixels**, and save it as a `.jpg`. Each file must be under
+**400 KB** or it is skipped.
+
+### Label them
+Create a file called `labels.json`. Use your own file names. The labels are shown to
+the AI word for word, so say exactly what the photo shows:
+
+```json
+{
+  "images": [
+    {"file": "spoon-size.jpg", "label": "Her everyday spoon, empty, next to a 1 tsp and a 1 tbsp measuring spoon"},
+    {"file": "cardamom-quarter-tsp.jpg", "label": "Her spoon holding 1/4 tsp of cardamom powder"},
+    {"file": "halwa-thick.jpg", "label": "consistency: thick. Halwa after the milk is absorbed"}
+  ]
+}
+```
+
+For the dish photos, start the label with the word from the list below, as in the
+last line.
+
+### Upload them
+1. In S3, open `halwavideo`, create a folder called `reference`, and upload the
+   photos and `labels.json` into it.
+2. Let Lambdas 3 and 4 read the folder. In the inline policy of each role, add this to
+   the list under `s3:GetObject`:
+   `arn:aws:s3:::halwavideo/reference/*`
+3. Paste the new Lambda 3 code. Rebuild and upload the zip for Lambda 4.
+
+Without the folder, everything still runs, just without the photos. The log says "No
+reference photos used".
+
+### The fixed word lists
+The AI must describe the food only with these words, so the same look always gets the
+same word and the answers can be scored:
+
+| Measure | Words |
+|---|---|
+| Consistency | liquid, runny, loose, thick, very_thick, dry |
+| Moisture | dry, slightly_moist, moist, wet, swimming |
+| Texture (one or more) | smooth, grainy, strands_visible, soft, mushy, firm, crisp, sticky, crumbly, lumpy |
+
+If it cannot see it, it says `not_visible`. The meaning of each word is in
+[visual_analysis/lambda_function.py](../visual_analysis/lambda_function.py).

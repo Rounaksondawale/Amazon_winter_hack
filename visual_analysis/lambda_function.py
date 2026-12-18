@@ -9,7 +9,9 @@ Environment variables:
   VIDEO_PREFIX     folder of the original videos, e.g. "videos/" (default: bucket root)
   GEMINI_MODEL     default gemini-3.8-flash
   PAD_SECONDS      seconds added before and after each sentence, default 4
+  REFERENCE_PREFIX folder with her labelled reference photos, default "reference/"
 """
+import base64
 import json
 import os
 import re
@@ -28,6 +30,9 @@ PAD_SECONDS = float(os.environ.get("PAD_SECONDS", "4"))
 FPS = 2  # frames per second Gemini samples from each clip
 REPLY_TIMEOUT = 300  # seconds to wait for Gemini to answer about one clip
 PARALLEL_CLIPS = 3  # clips analysed at the same time
+REFERENCE_PREFIX = os.environ.get("REFERENCE_PREFIX", "reference/")
+MAX_REFERENCES = 8  # each photo adds input tokens to every clip, so keep the set small
+MAX_REFERENCE_BYTES = 400_000
 
 MIME_TYPES = {
     ".mp4": "video/mp4",
@@ -39,7 +44,52 @@ MIME_TYPES = {
     ".3gp": "video/3gpp",
 }
 
+IMAGE_TYPES = {".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png", ".webp": "image/webp"}
+
 s3 = boto3.client("s3")
+
+# Fixed word lists, so that the same look always gets the same word
+CONSISTENCY = {
+    "liquid": "pours like milk or water",
+    "runny": "flows easily, like thin soup",
+    "loose": "wet, spreads out flat, no mound",
+    "thick": "moves slowly and keeps a soft mound",
+    "very_thick": "holds its shape on a spoon and pulls away from the pan",
+    "dry": "no moisture, stiff or crumbly",
+}
+MOISTURE = {
+    "dry": "no liquid, surface looks matt",
+    "slightly_moist": "damp, no liquid at the edges of the pan",
+    "moist": "clearly wet or glossy, no puddles",
+    "wet": "liquid collects at the bottom or edges",
+    "swimming": "the food sits in liquid",
+}
+TEXTURE = {
+    "smooth": "no lumps or grains",
+    "grainy": "fine grains",
+    "strands_visible": "separate strands, such as grated carrot",
+    "soft": "gives easily",
+    "mushy": "broken down and pulpy",
+    "firm": "holds its shape when pressed",
+    "crisp": "snaps or crunches",
+    "sticky": "clings to the spoon or pan",
+    "crumbly": "falls apart in pieces",
+    "lumpy": "has lumps",
+}
+
+
+def word_lists_text():
+    def block(title, words):
+        return title + "\n" + "\n".join(f"- {w}: {meaning}" for w, meaning in words.items())
+
+    return (
+        'Words for food appearance. Use only these. If two fit, pick the closest. Use "not_visible" '
+        "when you cannot see it.\n\n"
+        + block("consistency (one word):", CONSISTENCY) + "\n\n"
+        + block("moisture (one word):", MOISTURE) + "\n\n"
+        + block("texture (a list of words, empty if not visible):", TEXTURE)
+    )
+
 
 SYSTEM = """You extract visual details from short clips of a cooking video so that someone who never saw the video can cook the dish. The speech is Hindi mixed with English. Write every answer in English.
 
@@ -55,7 +105,11 @@ Rules:
 - Only report what is visible in this clip. Use the transcript to understand the clip, not as a source of things you did not see. Amounts are the one exception, see below.
 - Amounts: if the cook says an exact amount, use it and set amount_source to "spoken". If the amount is vague, unsaid or shown by hand, give your best estimate in kitchen measures (tsp, tbsp, cup), judged against the spoon, hand, bowl or pan, start it with "about" and set amount_source to "video". Only when you cannot see it, use null for the amount and "unknown" for amount_source.
 - If what you see does not match the spoken amount, say so in "uncertain".
-- Use null or an empty list when something is not visible. Never guess to fill a field."""
+- Describe consistency, moisture and texture only with the word lists at the end. Never invent a word.
+- If reference photos from her kitchen are given, compare the size of her spoons, bowls and cups, how full they are, and the look of the food with them. List the labels you used in "references_used". If nothing matches, say so in "uncertain".
+- Use null or an empty list when something is not visible. Never guess to fill a field.
+
+""" + word_lists_text()
 
 
 def _text(description):
@@ -64,6 +118,10 @@ def _text(description):
 
 def _list(description):
     return {"type": "array", "items": {"type": "string"}, "description": description}
+
+
+def _choice(description, words):
+    return {"type": "string", "enum": [*words, "not_visible"], "description": description}
 
 
 def _object(properties):
@@ -91,9 +149,13 @@ SCHEMA = _object({
     },
     "food_appearance": _object({
         "color": _text("Precise colour of the food"),
-        "texture": _text("e.g. grainy, soft, strands visible, mashed"),
-        "consistency": _text("e.g. runny, thick, holds its shape"),
-        "moisture": _text("How much liquid is visible"),
+        "texture": {
+            "type": "array",
+            "items": {"type": "string", "enum": list(TEXTURE)},
+            "description": "Words from the texture list, empty if not visible",
+        },
+        "consistency": _choice("Word from the consistency list", CONSISTENCY),
+        "moisture": _choice("Word from the moisture list", MOISTURE),
         "visible_fat": _text("Ghee or oil on the surface or at the edges"),
         "bubbling_or_steam": _text("Bubbling, simmering or steam"),
     }),
@@ -110,6 +172,7 @@ SCHEMA = _object({
         "type": "string",
         "description": "3 to 5 sentences describing everything useful for the recipe",
     },
+    "references_used": _list("Labels of the reference photos you compared with, empty if none"),
     "uncertain": _list("Things that could not be identified for sure"),
 })
 
@@ -197,6 +260,49 @@ def delete_video(file):
         print(f"Could not delete {file['name']}: {e}")
 
 
+reference_parts = []  # her labelled photos as Gemini parts, filled by load_references
+
+
+def load_references(bucket):
+    """Read her labelled reference photos from S3. Without them the clips are still analysed."""
+    global reference_parts
+    reference_parts = []
+    try:
+        labels = json.loads(
+            s3.get_object(Bucket=bucket, Key=REFERENCE_PREFIX + "labels.json")["Body"].read()
+        )["images"]
+    except Exception as e:  # no photos yet, or the role cannot read them
+        print(f"No reference photos used ({REFERENCE_PREFIX}labels.json): {e}")
+        return
+
+    parts = []
+    for item in labels:
+        if len(parts) >= MAX_REFERENCES * 2:
+            print(f"Only the first {MAX_REFERENCES} reference photos are used")
+            break
+        try:
+            name, label = item["file"], item["label"]
+            mime = IMAGE_TYPES.get(os.path.splitext(name)[1].lower())
+            if not mime:
+                raise ValueError("use .jpg, .png or .webp")
+            obj = s3.get_object(Bucket=bucket, Key=REFERENCE_PREFIX + name)
+            if obj["ContentLength"] > MAX_REFERENCE_BYTES:
+                raise ValueError(f"{obj['ContentLength']} bytes is over the {MAX_REFERENCE_BYTES} limit")
+            data = base64.b64encode(obj["Body"].read()).decode("ascii")
+        except Exception as e:  # skip one bad photo, keep the rest
+            print(f"[WARNING] Skipping reference photo {item!r}: {e}")
+            continue
+        parts += [{"text": f"Reference photo: {label}"}, {"inlineData": {"mimeType": mime, "data": data}}]
+
+    if parts:
+        reference_parts = [{"text": (
+            "Reference photos from her kitchen follow, each with a label. Use them to judge the size "
+            "of her spoons, bowls and cups, how full they are, and what the consistency words mean. "
+            "They are not part of the clip. The clip comes after them."
+        )}] + parts
+        print(f"Using {len(parts) // 2} reference photos")
+
+
 def analyse_clip(file, sentence, clip_start, clip_end, transcript):
     prompt = (
         f"Full transcript (context only):\n{transcript}\n\n"
@@ -208,7 +314,7 @@ def analyse_clip(file, sentence, clip_start, clip_end, transcript):
         f"{GEMINI_BASE}/v1beta/models/{GEMINI_MODEL}:generateContent",
         data=json.dumps({
             "systemInstruction": {"parts": [{"text": SYSTEM}]},
-            "contents": [{"role": "user", "parts": [
+            "contents": [{"role": "user", "parts": reference_parts + [
                 {
                     "fileData": {"fileUri": file["uri"], "mimeType": file["mime"]},
                     "videoMetadata": {
@@ -290,6 +396,7 @@ def lambda_handler(event, context):
 
     sections = []
     if flagged:
+        load_references(bucket)
         file = upload_video(bucket, video_key)
         try:
             with ThreadPoolExecutor(max_workers=PARALLEL_CLIPS) as pool:

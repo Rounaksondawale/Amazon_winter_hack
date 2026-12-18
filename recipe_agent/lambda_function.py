@@ -294,6 +294,7 @@ def lambda_handler(event, context):
     seen = read_json(bucket, key)
     sentences = read_json(bucket, f"analysis/{name}")["sentences"]
 
+    visual.load_references(bucket)  # her labelled photos, used whenever the agent looks at the video
     recipe = make_recipe(bucket, seen["video"], sentences, seen["sections"], context)
     check_recipe(recipe, sentences)
 
