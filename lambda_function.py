@@ -22,7 +22,16 @@ For each sentence, decide whether a vision model must look at the video frames, 
 
 Frames are needed when the recipe is missing a detail that the video could plausibly show: what something looks like, which ingredient was used, how much was added, or how to tell that a stage is done.
 
-Frames are not needed when the action, ingredient and amount are already clear, when the sentence is not part of the recipe (intro, sign-off, "follow the channel"), or when a low-confidence word is obvious from context. Use the whole transcript as context. Each frame costs money, so ask only when it would improve the recipe.
+Always set needs_footage to true for these, even if the words seem clear:
+- The food visibly changes while cooking (roasting, simmering, reducing, thickening). Ask for its colour, texture and consistency.
+- The cook says to cook something without a clear visual sign of when it is done. Ask what it looks like when it is done.
+- An amount is vague, such as "थोड़ा सा", or "चम्मच" without saying teaspoon or tablespoon. Ask how much is added.
+- The cook points at something or shows it by hand instead of saying it, such as "इतना", "ऐसे", "बस" or "अंदाज़ से". Ask what the hand shows: a pinch, a palmful, a fistful, or how far the pan is filled.
+- A number or amount is in low_confidence_words. It is never obvious from context. Ask the vision model to count or estimate it.
+
+Otherwise, frames are not needed when the action, ingredient and amount are already clear, when the sentence is not part of the recipe (intro, sign-off, "follow the channel"), or when a low-confidence word that is not an amount is obvious from context. Use the whole transcript as context.
+
+Make each question specific to the dish and the step. Instead of "What does the halwa look like?", ask "How much milk is still visible, what colour are the carrots, and are the strands still separate?"
 
 Reply with only a JSON array containing exactly one object per sentence:
 {"id": 0, "needs_footage": true, "reason": "short English reason", "question": "what the vision model should answer", "frame_times": [1.5]}
@@ -190,6 +199,7 @@ def lambda_handler(event, context):
             "start": s["start"],
             "end": s["end"],
             "text": s["text"],
+            "low_confidence_words": s["low_confidence_words"],
             "needs_footage": d["needs_footage"],
             "reason": d.get("reason"),
             "question": d.get("question"),

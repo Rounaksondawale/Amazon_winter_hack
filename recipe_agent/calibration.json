@@ -1,0 +1,13 @@
+{
+  "about": "Her usual amounts for vague words. Rows with measured false are typical values guessed from common halwa recipes, not measured in her kitchen: the recipe shows them as suggestions with please check. To replace one, measure it, write amount, range and how, and delete the measured line. Rows with a null amount are ignored. See docs/FILMING_AND_MEASURING.md, part 2.",
+  "measures": [
+    {"term": "थोड़ा सा", "ingredient": "cardamom powder", "how": "three fingertips, level, for 1 kg carrots", "range": "1/8 to 1/2 tsp", "amount": "1/4 tsp", "measured": false},
+    {"term": "दो चम्मच", "ingredient": "ghee", "how": "two spoonfuls, for 1 kg carrots", "range": "1 to 3 tbsp", "amount": "2 tbsp", "measured": false},
+    {"term": "ड्राई फ्रूट", "ingredient": "chopped almonds and cashews", "how": "handful, for 1 kg carrots", "range": "2 tbsp to 1/3 cup", "amount": "1/4 cup", "measured": false},
+    {"term": "चुटकी", "ingredient": "any spice powder", "how": "thumb and first finger", "range": "1/16 to 1/8 tsp", "amount": "1/16 tsp", "measured": false},
+    {"term": "मुट्ठी भर", "ingredient": "chopped dry fruits", "how": "one hand, loosely filled", "range": "3 tbsp to 1/3 cup", "amount": "1/4 cup", "measured": false},
+    {"term": "एक चम्मच", "ingredient": "ghee", "how": "one heaped spoonful", "range": "1 tsp to 1 tbsp", "amount": "1 tbsp", "measured": false},
+    {"term": "एक छोटी कटोरी", "ingredient": "ghee", "how": null, "range": null, "amount": null},
+    {"term": "एक कप", "ingredient": "milk", "how": "her cup, filled to just below the rim", "range": "200 to 250 ml", "amount": "240 ml", "measured": false}
+  ]
+}

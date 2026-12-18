@@ -1,3 +1,5 @@
 __pycache__/
 *.pyc
 .env
+recipe_agent/build/
+recipe_agent/*.zip
