@@ -1,5 +1,9 @@
 # Recipe extraction from cooking videos (MVP)
 
+> **Historical snapshot.** This is the original MVP overview, from when the pipeline had
+> two Lambdas. The pipeline now has four, plus a dashboard. For the current state see
+> [README.md](README.md) and [docs/PROJECT_CONTEXT.md](docs/PROJECT_CONTEXT.md).
+
 Cooking videos skip details. The cook says "add dry fruits" without naming them, or
 "cook until it looks like this" without describing it. A transcript alone gives an
 incomplete recipe.
