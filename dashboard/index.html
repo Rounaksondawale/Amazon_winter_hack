@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recipe Lens · Cooking video to recipe</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Unbounded:wght@500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Palette taken from the WeMakeDevs "Winter Hacks" theme */
+:root{
+  --bg:#fff; --atmos:#f6fafd; --fg:#0c1a34; --muted:#414e60;
+  --primary:#0d53af; --primary-fg:#fcfcfc; --secondary:#eaf1f8;
+  --border:rgba(30,46,71,.16); --ring:#2474cf;
+  --sky:#2784d5; --ice:#a6d8fa; --amber:#d6ab32; --amber-bg:#fdf6dc;
+  --ok:#006f55; --ok-bg:#e3f5ef; --bad:#e94a2b;
+  --font-head:'Unbounded',system-ui,sans-serif;
+  --font-body:'Inter',system-ui,sans-serif;
+  --font-mono:'Geist Mono',ui-monospace,Menlo,monospace;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-body);color:var(--fg);background:var(--bg);line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+.mono{font-family:var(--font-mono)}
+.label{font-family:var(--font-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--primary)}
+h1,h2,h3{font-family:var(--font-head);font-weight:600;line-height:1.15;letter-spacing:-.01em}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+nav .wrap{display:flex;align-items:center;gap:28px;height:60px}
+.brand{font-family:var(--font-head);font-weight:700;font-size:15px;text-decoration:none;display:flex;align-items:center;gap:8px}
+.brand i{font-style:normal;color:var(--sky)}
+nav .links{display:flex;gap:22px;margin-left:12px;font-size:14px;color:var(--muted)}
+nav .links a{text-decoration:none}
+nav .links a:hover{color:var(--primary)}
+nav .spacer{flex:1}
+.btn{font:500 14px var(--font-body);border:1px solid transparent;border-radius:999px;padding:9px 18px;cursor:pointer;background:var(--primary);color:var(--primary-fg);text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:transform .12s,background .12s}
+.btn:hover{background:#0b4592;transform:translateY(-1px)}
+.btn.ghost{background:transparent;color:var(--fg);border-color:var(--border)}
+.btn.ghost:hover{background:var(--secondary)}
+
+/* hero */
+.hero{background:linear-gradient(180deg,var(--atmos),#fff);border-bottom:1px solid var(--border);position:relative;overflow:hidden;padding:64px 0 48px}
+.hero .flake{position:absolute;color:var(--ice);opacity:.55;user-select:none;pointer-events:none}
+.hero h1{font-size:clamp(34px,6vw,64px);margin:14px 0 14px;text-transform:uppercase}
+.hero h1 span{color:var(--primary)}
+.hero p.lead{max-width:640px;color:var(--muted);font-size:17px}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:36px}
+.fact{background:#fff;border:1px solid var(--border);border-radius:16px;padding:18px 20px}
+.fact .k{font:500 12px var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.fact .v{font:600 28px var(--font-head);margin-top:6px}
+.fact .s{font-size:13px;color:var(--muted);margin-top:2px}
+
+/* sections */
+section{padding:64px 0;border-bottom:1px solid var(--border)}
+section.alt{background:var(--atmos)}
+.sec-head{margin-bottom:28px;max-width:680px}
+.sec-head h2{font-size:clamp(24px,3.4vw,34px);margin:8px 0 8px}
+.sec-head p{color:var(--muted)}
+.card{background:#fff;border:1px solid var(--border);border-radius:18px;padding:22px}
+
+/* pipeline */
+.pipe{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;counter-reset:s}
+.stage{position:relative;background:#fff;border:1px solid var(--border);border-radius:18px;padding:20px}
+.stage .n{font:500 12px var(--font-mono);color:var(--primary)}
+.stage h3{font-size:15px;margin:8px 0 6px}
+.stage p{font-size:13.5px;color:var(--muted)}
+.stage .out{font:400 12px var(--font-mono);color:var(--muted);margin-top:10px;word-break:break-all}
+.stage .pill{position:absolute;top:16px;right:16px}
+.pill{font:500 11px var(--font-mono);letter-spacing:.04em;padding:3px 10px;border-radius:999px;border:1px solid var(--border);background:var(--secondary);color:var(--muted)}
+.pill.done{background:var(--ok-bg);color:var(--ok);border-color:transparent}
+.pill.wait{background:var(--amber-bg);color:#7a5d00;border-color:transparent}
+.stage.done{border-color:rgba(0,111,85,.35)}
+.stage:not(:last-child)::after{content:"";position:absolute;right:-15px;top:50%;width:16px;border-top:2px dashed var(--ice)}
+.note{margin-top:18px;font-size:13px;color:var(--muted);display:flex;gap:8px;align-items:center}
+.note b{font-weight:600;color:var(--fg)}
+
+/* player + timeline */
+.player-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:20px;align-items:start}
+.video-box{background:var(--fg);border-radius:18px;overflow:hidden;aspect-ratio:16/9;position:relative;display:grid;place-items:center}
+.video-box video{width:100%;height:100%;object-fit:contain;display:none;background:#000}
+.video-box.has video{display:block}
+.video-box .empty{color:#cfe0f5;text-align:center;padding:24px;font-size:14px}
+.video-box.has .empty{display:none}
+.video-box .empty b{display:block;font:600 16px var(--font-head);color:#fff;margin-bottom:8px}
+.video-tools{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap;align-items:center}
+.video-tools input[type=text]{flex:1;min-width:180px;font:13px var(--font-mono);padding:9px 14px;border:1px solid var(--border);border-radius:999px;background:#fff;color:var(--fg)}
+.video-tools input:focus{outline:2px solid var(--ring);outline-offset:1px}
+.tl{margin-top:22px}
+.tl-title{display:flex;justify-content:space-between;font:500 12px var(--font-mono);color:var(--muted);margin-bottom:8px}
+.tl-bar{position:relative;height:54px;background:var(--secondary);border-radius:12px;overflow:hidden;cursor:pointer}
+.tl-pad{position:absolute;top:0;bottom:0;background:repeating-linear-gradient(135deg,rgba(214,171,50,.28) 0 6px,rgba(214,171,50,.14) 6px 12px)}
+.tl-seg{position:absolute;top:14px;height:26px;border-radius:6px;background:#fff;border:1px solid var(--border);transition:background .12s}
+.tl-seg:hover{background:var(--ice)}
+.tl-seg.flag{background:var(--primary);border-color:var(--primary)}
+.tl-seg.low{border-color:var(--amber)}
+.tl-seg.sel{outline:2px solid var(--fg);outline-offset:1px}
+.tl-play{position:absolute;top:0;bottom:0;width:2px;background:var(--bad);pointer-events:none}
+.legend{display:flex;gap:18px;flex-wrap:wrap;margin-top:10px;font-size:12.5px;color:var(--muted)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;border:1px solid var(--border);background:#fff}
+.legend i.f{background:var(--primary);border-color:var(--primary)}
+.legend i.p{background:repeating-linear-gradient(135deg,rgba(214,171,50,.5) 0 3px,rgba(214,171,50,.2) 3px 6px);border-color:transparent}
+.legend i.l{border-color:var(--amber)}
+
+/* transcript */
+.tr-list{max-height:620px;overflow:auto;border:1px solid var(--border);border-radius:18px;background:#fff}
+.tr-row{display:grid;grid-template-columns:62px 1fr auto;gap:12px;padding:12px 16px;border-bottom:1px solid var(--border);cursor:pointer;align-items:start}
+.tr-row:last-child{border-bottom:0}
+.tr-row:hover{background:var(--atmos)}
+.tr-row.sel{background:var(--secondary)}
+.tr-row.now{box-shadow:inset 3px 0 0 var(--primary)}
+.tr-row .t{font:500 12px var(--font-mono);color:var(--muted);padding-top:3px}
+.tr-row .tx{font-size:15px}
+.tr-row .tx u{text-decoration:underline wavy var(--amber);text-underline-offset:3px}
+.tr-row .meta{font-size:12px;color:var(--muted);margin-top:2px}
+.tag{font:500 11px var(--font-mono);padding:3px 9px;border-radius:999px;background:var(--primary);color:#fff;white-space:nowrap}
+.tag.low{background:var(--amber-bg);color:#7a5d00}
+.filters{display:flex;gap:8px;margin-bottom:14px}
+.chip{font:500 13px var(--font-body);padding:6px 14px;border-radius:999px;border:1px solid var(--border);background:#fff;cursor:pointer;color:var(--muted)}
+.chip.on{background:var(--fg);color:#fff;border-color:var(--fg)}
+
+/* detail panel */
+.detail{position:sticky;top:80px}
+.detail h3{font-size:16px;margin:6px 0 12px}
+.detail .hi{font-size:18px;line-height:1.5;margin-bottom:14px}
+.kv{display:grid;grid-template-columns:110px 1fr;gap:6px 12px;font-size:14px;margin-bottom:14px}
+.kv dt{font:500 12px var(--font-mono);color:var(--muted);padding-top:2px;text-transform:uppercase;letter-spacing:.05em}
+.kv dd{margin:0}
+.q{background:var(--secondary);border-radius:12px;padding:12px 14px;font-weight:500;margin-bottom:14px}
+.pending{border:1.5px dashed var(--ice);border-radius:14px;padding:16px;color:var(--muted);font-size:14px;background:var(--atmos)}
+.pending b{color:var(--fg)}
+.finding{border-top:1px solid var(--border);padding-top:14px;margin-top:14px;font-size:14px}
+.finding .ans{font:600 15px var(--font-head);margin:4px 0 8px}
+.conf{font:500 11px var(--font-mono);padding:2px 9px;border-radius:999px}
+.conf.high{background:var(--ok-bg);color:var(--ok)} .conf.medium{background:var(--amber-bg);color:#7a5d00} .conf.low{background:#fde8e3;color:#b3341a}
+.ing-list{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.ing{border:1px solid var(--border);border-radius:12px;padding:8px 12px;font-size:13px;background:#fff}
+.ing b{display:block;font-weight:600}
+.ing span{color:var(--muted)}
+.finding ul{padding-left:18px;color:var(--muted)}
+
+/* recipe */
+.recipe-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:20px}
+.recipe-grid h3{font-size:17px;margin-bottom:14px}
+.ing-row{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14.5px}
+.ing-row:last-child{border:0}
+.ing-row .amt{font-family:var(--font-mono);font-size:13px;text-align:right}
+.src{font:500 10.5px var(--font-mono);padding:2px 8px;border-radius:999px;background:var(--secondary);color:var(--muted);margin-left:6px}
+.src.spoken{background:var(--ok-bg);color:var(--ok)} .src.suggested{background:var(--amber-bg);color:#7a5d00}
+.check{color:var(--bad);font-size:12px;margin-left:4px}
+.step{display:grid;grid-template-columns:44px 1fr;gap:12px;padding:14px 0;border-bottom:1px solid var(--border)}
+.step:last-child{border:0}
+.step .no{font:600 14px var(--font-head);color:var(--primary)}
+.step .go{font:500 11.5px var(--font-mono);background:var(--secondary);border:0;border-radius:999px;padding:3px 10px;cursor:pointer;margin-top:6px;color:var(--primary)}
+.step .go:hover{background:var(--ice)}
+.step .sub{font-size:13px;color:var(--muted);margin-top:4px}
+
+/* footer */
+footer{padding:36px 0;color:var(--muted);font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--fg);color:#fff;padding:12px 18px;border-radius:12px;font-size:14px;display:none;z-index:50;max-width:90vw}
+
+@media(max-width:900px){
+  .facts,.pipe{grid-template-columns:1fr 1fr}
+  .player-grid,.recipe-grid{grid-template-columns:1fr}
+  .stage:not(:last-child)::after{display:none}
+  nav .links{display:none}
+  .detail{position:static}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top"><i>❄</i> Recipe Lens</a>
+    <div class="links">
+      <a href="#pipeline">Pipeline</a>
+      <a href="#moments">Moments</a>
+      <a href="#recipe">Recipe</a>
+    </div>
+    <div class="spacer"></div>
+    <label class="btn ghost" for="vfile">Load video</label>
+    <a class="btn" href="#moments">View demo</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <span class="flake" style="top:30px;right:8%;font-size:64px">❄</span>
+  <span class="flake" style="top:150px;right:22%;font-size:28px">❄</span>
+  <span class="flake" style="bottom:30px;right:4%;font-size:40px">❄</span>
+  <div class="wrap">
+    <div class="label">Amazon Winter Hack · Recipe extraction</div>
+    <h1>Cooking video,<br><span>complete recipe.</span></h1>
+    <p class="lead">Cooks say “add dry fruits” and “cook until it looks like this”. We read the transcript, find the moments where words are not enough, and let a vision model watch only those few seconds.</p>
+    <div class="facts" id="facts"></div>
+  </div>
+</header>
+
+<section id="pipeline">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="label">01 · Pipeline</div>
+      <h2>Every stage saves a file. The page lights up as they land.</h2>
+      <p>Each step starts by itself when the previous one writes to S3.</p>
+    </div>
+    <div class="pipe" id="pipe"></div>
+    <div class="note"><span>⚠</span><span><b>Model:</b> Google Gemini is a stand-in. Amazon Bedrock is the plan once the account issue is fixed.</span></div>
+  </div>
+</section>
+
+<section class="alt" id="moments">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="label">02 · Moments that need the video</div>
+      <h2>Only a few seconds are watched.</h2>
+      <p>Blue blocks are sentences where the words were not enough. Striped areas are the 4 seconds before and after that the vision model sees.</p>
+    </div>
+
+    <div class="player-grid">
+      <div>
+        <div class="video-box" id="vbox">
+          <video id="video" controls playsinline></video>
+          <div class="empty"><b>No video loaded</b>Use “Load video” (top right) to pick <span class="mono">halwa_video_4.mp4</span>, or open this page with <span class="mono">?video=URL</span>.</div>
+        </div>
+        <div class="video-tools">
+          <input type="file" id="vfile" accept="video/*" hidden>
+          <input type="text" id="vurl" placeholder="…or paste a video URL (S3 presigned link)">
+          <button class="btn ghost" id="vgo">Load</button>
+        </div>
+
+        <div class="tl">
+          <div class="tl-title"><span>TIMELINE</span><span id="tl-time">0:00 / 0:00</span></div>
+          <div class="tl-bar" id="tl"></div>
+          <div class="legend">
+            <span><i class="f"></i>Needs video</span>
+            <span><i></i>Words were enough</span>
+            <span><i class="l"></i>Speech recogniser unsure</span>
+            <span><i class="p"></i>Clip sent to vision model</span>
+          </div>
+        </div>
+      </div>
+
+      <aside class="card detail" id="detail"></aside>
+    </div>
+
+    <div style="margin-top:36px">
+      <div class="filters">
+        <button class="chip on" data-f="all">All sentences</button>
+        <button class="chip" data-f="flag">Needs video</button>
+        <button class="chip" data-f="low">Unsure words</button>
+      </div>
+      <div class="tr-list" id="tr"></div>
+    </div>
+  </div>
+</section>
+
+<section id="recipe">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="label">03 · Final recipe</div>
+      <h2 id="recipe-title">Recipe for a first-timer</h2>
+      <p>Words and video lined up. Each amount shows where it came from, and doubtful ones are flagged.</p>
+    </div>
+    <div id="recipe-body"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>Recipe Lens · built for the Amazon Winter Hack</span>
+    <span class="mono">S3 · Transcribe · Lambda · Gemini</span>
+  </div>
+</footer>
+<div class="toast" id="toast"></div>
+
+<script>
+const $ = s => document.querySelector(s);
+const PAD = 4;                       // seconds of video seen before and after a flagged sentence
+const DATA_DIR = 'data/';            // later: swap for your API Gateway URL
+const state = { sentences: [], duration: 0, sel: null, filter: 'all', vdo: null, recipe: null, job: '' };
+
+const fmt = t => `${Math.floor(t/60)}:${String(Math.floor(t%60)).padStart(2,'0')}`;
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const toast = m => { const t = $('#toast'); t.textContent = m; t.style.display = 'block'; setTimeout(() => t.style.display = 'none', 5000); };
+
+async function load(name) {
+  try { const r = await fetch(DATA_DIR + name); if (!r.ok) return null; return await r.json(); }
+  catch { return null; }
+}
+
+async function init() {
+  const [results, analysis, vdo, recipe] = await Promise.all(
+    ['results.json','analysis.json','vdoanalysis.json','recipe.json'].map(load));
+  if (!analysis && !results) {
+    toast('Could not load data/*.json. Serve this folder: python -m http.server 8000');
+  }
+  const base = results?.sentences || [];
+  const flags = new Map((analysis?.sentences || []).map(s => [s.id, s]));
+  const src = base.length ? base : (analysis?.sentences || []);
+  state.sentences = src.map(s => ({ ...s, ...(flags.get(s.id) || {}) }));
+  state.duration = Math.max(0, ...state.sentences.map(s => s.end)) + 1;
+  state.vdo = vdo; state.recipe = recipe;
+  state.job = (analysis || results || {}).job || '';
+  renderAll();
+  const q = new URLSearchParams(location.search).get('video');
+  if (q) setVideo(q);
+}
+
+/* ---------- derived numbers ---------- */
+function windows() {
+  const w = state.sentences.filter(s => s.needs_footage)
+    .map(s => [Math.max(0, s.start - PAD), Math.min(state.duration, s.end + PAD)]).sort((a,b) => a[0]-b[0]);
+  const merged = [];
+  for (const x of w) { const l = merged[merged.length-1]; if (l && x[0] <= l[1]) l[1] = Math.max(l[1], x[1]); else merged.push([...x]); }
+  return merged;
+}
+
+/* ---------- render ---------- */
+function renderAll() { renderFacts(); renderPipe(); renderTimeline(); renderTranscript(); renderDetail(); renderRecipe(); }
+
+function renderFacts() {
+  const S = state.sentences, flagged = S.filter(s => s.needs_footage).length;
+  const watched = windows().reduce((a,[x,y]) => a + (y-x), 0);
+  const unsure = S.reduce((a,s) => a + (s.low_confidence_words?.length || 0), 0);
+  const pct = state.duration ? Math.round(watched / state.duration * 100) : 0;
+  const cells = [
+    ['Sentences', S.length, 'from Amazon Transcribe'],
+    ['Need the video', flagged, `${S.length ? Math.round(flagged/S.length*100) : 0}% of the sentences`],
+    ['Video watched', `${Math.round(watched)}s`, `of ${Math.round(state.duration)}s · ${pct}%`],
+    ['Unsure words', unsure, 'low-confidence speech'],
+  ];
+  $('#facts').innerHTML = cells.map(([k,v,s]) => `<div class="fact"><div class="k">${k}</div><div class="v">${v}</div><div class="s">${s}</div></div>`).join('');
+}
+
+function renderPipe() {
+  const haveTr = state.sentences.length > 0;
+  const haveA = state.sentences.some(s => 'needs_footage' in s);
+  const stages = [
+    ['Amazon Transcribe', 'Speech to timed words, Hindi-English.', 'transcripts/', haveTr],
+    ['Lambda 1', 'Words to sentences. Decides which moments need the video.', 'results/ · analysis/', haveA],
+    ['Lambda 2', 'Vision model watches only the flagged clips, 4 s either side.', 'vdoanalysis/', !!state.vdo],
+    ['Recipe agent', 'Lines up words and video into a recipe a first-timer can follow.', 'recipes/', !!state.recipe],
+  ];
+  $('#pipe').innerHTML = stages.map(([t,d,o,done],i) => `
+    <div class="stage ${done?'done':''}">
+      <span class="pill ${done?'done':'wait'}">${done?'DONE':'WAITING'}</span>
+      <div class="n">0${i+1}</div><h3>${t}</h3><p>${d}</p><div class="out">${o}</div>
+    </div>`).join('');
+}
+
+function renderTimeline() {
+  const D = state.duration || 1, pc = t => (t / D * 100) + '%';
+  let h = '';
+  for (const [a,b] of windows()) h += `<div class="tl-pad" style="left:${pc(a)};width:${(b-a)/D*100}%"></div>`;
+  for (const s of state.sentences) {
+    const cls = ['tl-seg', s.needs_footage ? 'flag' : '', (s.low_confidence_words?.length) ? 'low' : '', state.sel === s.id ? 'sel' : ''].join(' ');
+    h += `<div class="${cls}" data-id="${s.id}" title="${fmt(s.start)} · ${esc(s.text)}" style="left:${pc(s.start)};width:${Math.max((s.end-s.start)/D*100,.6)}%"></div>`;
+  }
+  h += `<div class="tl-play" id="play" style="left:0"></div>`;
+  $('#tl').innerHTML = h;
+  $('#tl-time').textContent = `0:00 / ${fmt(D)}`;
+}
+
+function renderTranscript() {
+  const f = state.filter;
+  const rows = state.sentences.filter(s => f === 'all' || (f === 'flag' && s.needs_footage) || (f === 'low' && s.low_confidence_words?.length));
+  $('#tr').innerHTML = rows.map(s => {
+    let tx = esc(s.text);
+    for (const w of (s.low_confidence_words || [])) tx = tx.split(esc(w)).join(`<u>${esc(w)}</u>`);
+    const tags = (s.needs_footage ? '<span class="tag">NEEDS VIDEO</span>' : '') ||
+                 (s.low_confidence_words?.length ? '<span class="tag low">UNSURE</span>' : '');
+    return `<div class="tr-row ${state.sel===s.id?'sel':''}" data-id="${s.id}">
+      <div class="t">${fmt(s.start)}</div>
+      <div><div class="tx">${tx}</div>${s.question ? `<div class="meta">❓ ${esc(s.question)}</div>` : ''}</div>
+      <div>${tags}</div></div>`;
+  }).join('') || '<div class="tr-row"><div></div><div class="meta">Nothing here.</div></div>';
+}
+
+function visualFor(id) { return state.vdo?.sections?.find(x => x.id === id); }
+
+function renderDetail() {
+  const s = state.sentences.find(x => x.id === state.sel) || state.sentences.find(x => x.needs_footage);
+  const el = $('#detail');
+  if (!s) { el.innerHTML = '<div class="label">Select a moment</div><p class="note">Click a block on the timeline.</p>'; return; }
+  const sec = visualFor(s.id);
+  let body = '';
+  if (s.needs_footage) {
+    body += s.question ? `<div class="label">Question for the vision model</div><div class="q" style="margin-top:6px">${esc(s.question)}</div>` : '';
+    if (sec?.visual) body += renderVisual(sec.visual);
+    else if (sec?.error) body += `<div class="pending"><b>Clip failed.</b> ${esc(sec.error)}</div>`;
+    else body += `<div class="pending"><b>Waiting for Lambda 2.</b> Put its output in <span class="mono">dashboard/data/vdoanalysis.json</span> and the answer shows here.</div>`;
+  } else {
+    body += `<div class="pending">Words were clear here, so the video was not needed.</div>`;
+  }
+  el.innerHTML = `
+    <div class="label">Sentence ${s.id} · ${fmt(s.start)}–${fmt(s.end)}</div>
+    <h3 class="hi">${esc(s.text)}</h3>
+    <dl class="kv">
+      ${s.reason ? `<dt>Why flagged</dt><dd>${esc(s.reason)}</dd>` : ''}
+      ${s.needs_footage ? `<dt>Clip</dt><dd class="mono">${fmt(Math.max(0,s.start-PAD))}–${fmt(s.end+PAD)} (${Math.round(s.end-s.start+2*PAD)}s)</dd>` : ''}
+      ${s.min_confidence != null ? `<dt>Speech conf.</dt><dd class="mono">${Math.round(s.min_confidence*100)}% lowest word</dd>` : ''}
+      ${(s.low_confidence_words||[]).length ? `<dt>Unsure words</dt><dd>${s.low_confidence_words.map(esc).join(', ')}</dd>` : ''}
+    </dl>${body}`;
+}
+
+function renderVisual(v) {
+  const ings = (v.ingredients || []).map(i => `<div class="ing"><b>${esc(i.name)}</b><span>${[i.form, i.color, i.estimated_amount].filter(Boolean).map(esc).join(' · ')}</span></div>`).join('');
+  const fa = v.food_appearance || {};
+  return `<div class="finding">
+    <span class="conf ${esc(v.confidence)}">${esc((v.confidence||'').toUpperCase())} CONFIDENCE</span>
+    <div class="ans">${esc(v.answer)}</div>
+    ${ings ? `<div class="label">Ingredients seen</div><div class="ing-list">${ings}</div>` : ''}
+    <dl class="kv">
+      ${fa.color ? `<dt>Colour</dt><dd>${esc(fa.color)}</dd>` : ''}
+      ${(fa.texture||[]).length ? `<dt>Texture</dt><dd>${fa.texture.map(esc).join(', ')}</dd>` : ''}
+      ${fa.consistency && fa.consistency !== 'not_visible' ? `<dt>Consistency</dt><dd>${esc(fa.consistency)}</dd>` : ''}
+      ${(v.doneness_cues||[]).length ? `<dt>Done when</dt><dd>${v.doneness_cues.map(esc).join('; ')}</dd>` : ''}
+    </dl>
+    ${(v.uncertain||[]).length ? `<div class="label" style="color:#7a5d00">Could not identify</div><ul>${v.uncertain.map(u => `<li>${esc(u)}</li>`).join('')}</ul>` : ''}
+  </div>`;
+}
+
+function renderRecipe() {
+  const r = state.recipe, el = $('#recipe-body');
+  if (!r) {
+    el.innerHTML = `<div class="pending"><b>No recipe yet.</b> The recipe agent writes <span class="mono">recipes/&lt;video&gt;.json</span>. Save a copy as <span class="mono">dashboard/data/recipe.json</span> and the ingredients, steps and tips appear here, with each step linked to its moment in the video.</div>`;
+    return;
+  }
+  $('#recipe-title').textContent = r.title || 'Recipe';
+  const ings = r.ingredients.map(i => `<div class="ing-row"><div>${esc(i.name)}<span class="src ${esc(i.amount_source)}">${esc(i.amount_source)}</span>${i.needs_check ? '<span class="check">⚠ check</span>' : ''}${i.note ? `<div class="sub" style="font-size:12.5px;color:var(--muted)">${esc(i.note)}</div>` : ''}</div><div class="amt">${esc(i.amount)}</div></div>`).join('');
+  const steps = r.steps.map((s,i) => `<div class="step"><div class="no">${String(i+1).padStart(2,'0')}</div><div>
+    <div>${esc(s.instruction)}</div>
+    ${s.cooking_time ? `<div class="sub">⏱ ${esc(s.cooking_time)} <span class="src ${esc(s.time_source)}">${esc(s.time_source||'')}</span></div>` : ''}
+    ${s.look_for ? `<div class="sub">👀 ${esc(s.look_for)}</div>` : ''}
+    <button class="go" data-t="${s.video_time}">▶ ${fmt(s.video_time)}</button></div></div>`).join('');
+  const tips = (r.tips||[]).length ? `<div class="card" style="margin-top:20px"><h3>Tips from the cook</h3>${r.tips.map(t => `<p style="margin-bottom:8px">• ${esc(t.text)}</p>`).join('')}</div>` : '';
+  el.innerHTML = `<div class="recipe-grid"><div class="card"><h3>Ingredients</h3>${ings}</div><div class="card"><h3>Steps</h3>${steps}</div></div>${tips}`;
+}
+
+/* ---------- video + interaction ---------- */
+const video = $('#video');
+function setVideo(url) { video.src = url; $('#vbox').classList.add('has'); }
+function seek(t) { if (video.src) { video.currentTime = t; video.play().catch(()=>{}); } else toast('Load the video first to jump to this moment.'); }
+function select(id) {
+  state.sel = id; renderTimeline(); renderTranscript(); renderDetail();
+  const s = state.sentences.find(x => x.id === id);
+  if (s && video.src) video.currentTime = Math.max(0, s.start - (s.needs_footage ? PAD : 0));
+}
+
+$('#vfile').onchange = e => { const f = e.target.files[0]; if (f) setVideo(URL.createObjectURL(f)); };
+$('#vgo').onclick = () => { const u = $('#vurl').value.trim(); if (u) setVideo(u); };
+$('#tl').onclick = e => {
+  const seg = e.target.closest('.tl-seg');
+  if (seg) return select(+seg.dataset.id);
+  const r = $('#tl').getBoundingClientRect(); seek((e.clientX - r.left) / r.width * state.duration);
+};
+$('#tr').onclick = e => { const row = e.target.closest('.tr-row'); if (row?.dataset.id) select(+row.dataset.id); };
+document.querySelector('.filters').onclick = e => {
+  const c = e.target.closest('.chip'); if (!c) return;
+  document.querySelectorAll('.chip').forEach(x => x.classList.toggle('on', x === c));
+  state.filter = c.dataset.f; renderTranscript();
+};
+$('#recipe-body').onclick = e => { const b = e.target.closest('.go'); if (b) { location.hash = '#moments'; seek(+b.dataset.t); } };
+
+video.ontimeupdate = () => {
+  const t = video.currentTime, D = state.duration || 1;
+  const p = $('#play'); if (p) p.style.left = (t / D * 100) + '%';
+  $('#tl-time').textContent = `${fmt(t)} / ${fmt(D)}`;
+  const now = state.sentences.find(s => t >= s.start && t <= s.end);
+  document.querySelectorAll('.tr-row').forEach(r => r.classList.toggle('now', now && +r.dataset.id === now.id));
+};
+
+init();
+</script>
+</body>
+</html>

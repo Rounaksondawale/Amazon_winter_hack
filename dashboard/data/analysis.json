@@ -1,0 +1,181 @@
+{
+  "job": "halwa_video_4.mp4-6cf594d6",
+  "sentences": [
+    {
+      "id": 0,
+      "start": 0.239,
+      "end": 3.39,
+      "text": "लेट्स मेक आ क्लासिक क्विंटल डेलिकेसी गाजर का हलवा।",
+      "needs_footage": false,
+      "reason": null,
+      "question": null,
+      "frame_times": []
+    },
+    {
+      "id": 1,
+      "start": 4.21,
+      "end": 5.76,
+      "text": "1 kg गाजर को मैंने कीस लिया है।",
+      "needs_footage": false,
+      "reason": null,
+      "question": null,
+      "frame_times": []
+    },
+    {
+      "id": 2,
+      "start": 6.079,
+      "end": 8.76,
+      "text": "अब एक कढ़ाई में दो चम्मच घी एड कर लेंगे।",
+      "needs_footage": false,
+      "reason": null,
+      "question": null,
+      "frame_times": []
+    },
+    {
+      "id": 3,
+      "start": 9.319,
+      "end": 12.0,
+      "text": "फिर इसमें ग्रेट किए हुए गाजर को एड करें।",
+      "needs_footage": false,
+      "reason": null,
+      "question": null,
+      "frame_times": []
+    },
+    {
+      "id": 4,
+      "start": 12.34,
+      "end": 15.64,
+      "text": "गाजर को घी में 3 से 4 मिनट के लिए भून लेना है।",
+      "needs_footage": false,
+      "reason": null,
+      "question": null,
+      "frame_times": []
+    },
+    {
+      "id": 5,
+      "start": 16.43,
+      "end": 20.469,
+      "text": "अब इस 1 kg गाजर में हम दो कप दूध एड करेंगे।",
+      "needs_footage": false,
+      "reason": null,
+      "question": null,
+      "frame_times": []
+    },
+    {
+      "id": 6,
+      "start": 20.79,
+      "end": 22.42,
+      "text": "दूध आप मलाई वाला एड करें।",
+      "needs_footage": false,
+      "reason": null,
+      "question": null,
+      "frame_times": []
+    },
+    {
+      "id": 7,
+      "start": 23.85,
+      "end": 26.209,
+      "text": "गाजर के हलवे को बिना मावा के बना रहे हैं।",
+      "needs_footage": false,
+      "reason": null,
+      "question": null,
+      "frame_times": []
+    },
+    {
+      "id": 8,
+      "start": 27.129,
+      "end": 29.729,
+      "text": "इसे मिक्स करें और ढक कर कूक होने दें।",
+      "needs_footage": false,
+      "reason": null,
+      "question": null,
+      "frame_times": []
+    },
+    {
+      "id": 9,
+      "start": 30.09,
+      "end": 31.909,
+      "text": "हलवा कुछ इस तरह का दिखेगा।",
+      "needs_footage": true,
+      "reason": "Speaker refers directly to the visual appearance of the halwa after cooking covered",
+      "question": "What does the halwa look like at this stage of cooking?",
+      "frame_times": [
+        31.0,
+        31.9
+      ]
+    },
+    {
+      "id": 10,
+      "start": 32.259,
+      "end": 34.81,
+      "text": "दूध के रिड्यूस होने तक इसे पका लेना है।",
+      "needs_footage": false,
+      "reason": null,
+      "question": null,
+      "frame_times": []
+    },
+    {
+      "id": 11,
+      "start": 35.569,
+      "end": 37.689,
+      "text": "फिर इसमें 1/2 कप शक्कर एड करें।",
+      "needs_footage": false,
+      "reason": null,
+      "question": null,
+      "frame_times": []
+    },
+    {
+      "id": 12,
+      "start": 38.889,
+      "end": 41.709,
+      "text": "शक्कर को भी मिक्स करके हलवे को कुक होने दें।",
+      "needs_footage": false,
+      "reason": null,
+      "question": null,
+      "frame_times": []
+    },
+    {
+      "id": 13,
+      "start": 42.759,
+      "end": 49.319,
+      "text": "फ्लेवर बढ़ाने के लिए एक टेबलस्पून मिल्क पाउडर, थोड़ा सा इलाइची का पाउडर और एक चम्मच घी एड करना है।",
+      "needs_footage": false,
+      "reason": null,
+      "question": null,
+      "frame_times": []
+    },
+    {
+      "id": 14,
+      "start": 50.75,
+      "end": 55.22,
+      "text": "मिक्स करें और लास्ट में ड्राई फ्रूट डालकर गाजर के हलवे को सर्व करें।",
+      "needs_footage": true,
+      "reason": "Specific types and amounts of dry fruits added are not specified in the speech",
+      "question": "Which dry fruits are added to the halwa?",
+      "frame_times": [
+        52.5,
+        54.0
+      ]
+    },
+    {
+      "id": 15,
+      "start": 55.72,
+      "end": 57.099,
+      "text": "आई एएम सुरे यू विल लव इट।",
+      "needs_footage": false,
+      "reason": null,
+      "question": null,
+      "frame_times": []
+    },
+    {
+      "id": 16,
+      "start": 57.229,
+      "end": 58.95,
+      "text": "चैनल को फॉलो करना ना भूलें।",
+      "needs_footage": false,
+      "reason": null,
+      "question": null,
+      "frame_times": []
+    }
+  ]
+}
