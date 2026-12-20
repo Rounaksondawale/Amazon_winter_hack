@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Recipe Lens · Cooking video to recipe</title>
+<title>Andaaz Se · Cooking video to recipe</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Unbounded:wght@500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-/* Palette taken from the WeMakeDevs "Winter Hacks" theme */
+/* Palette: icy blues on white */
 :root{
   --bg:#fff; --atmos:#f6fafd; --fg:#0c1a34; --muted:#414e60;
   --primary:#0d53af; --primary-fg:#fcfcfc; --secondary:#eaf1f8;
@@ -42,18 +42,6 @@ nav .spacer{flex:1}
 .btn.ghost{background:transparent;color:var(--fg);border-color:var(--border)}
 .btn.ghost:hover{background:var(--secondary)}
 
-/* hero */
-.hero{background:linear-gradient(180deg,var(--atmos),#fff);border-bottom:1px solid var(--border);position:relative;overflow:hidden;padding:64px 0 48px}
-.hero .flake{position:absolute;color:var(--ice);opacity:.55;user-select:none;pointer-events:none}
-.hero h1{font-size:clamp(34px,6vw,64px);margin:14px 0 14px;text-transform:uppercase}
-.hero h1 span{color:var(--primary)}
-.hero p.lead{max-width:640px;color:var(--muted);font-size:17px}
-.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:36px}
-.fact{background:#fff;border:1px solid var(--border);border-radius:16px;padding:18px 20px}
-.fact .k{font:500 12px var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.fact .v{font:600 28px var(--font-head);margin-top:6px}
-.fact .s{font-size:13px;color:var(--muted);margin-top:2px}
-
 /* sections */
 section{padding:64px 0;border-bottom:1px solid var(--border)}
 section.alt{background:var(--atmos)}
@@ -61,114 +49,173 @@ section.alt{background:var(--atmos)}
 .sec-head h2{font-size:clamp(24px,3.4vw,34px);margin:8px 0 8px}
 .sec-head p{color:var(--muted)}
 .card{background:#fff;border:1px solid var(--border);border-radius:18px;padding:22px}
-
-/* pipeline */
-.pipe{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;counter-reset:s}
-.stage{position:relative;background:#fff;border:1px solid var(--border);border-radius:18px;padding:20px}
-.stage .n{font:500 12px var(--font-mono);color:var(--primary)}
-.stage h3{font-size:15px;margin:8px 0 6px}
-.stage p{font-size:13.5px;color:var(--muted)}
-.stage .out{font:400 12px var(--font-mono);color:var(--muted);margin-top:10px;word-break:break-all}
-.stage .pill{position:absolute;top:16px;right:16px}
 .pill{font:500 11px var(--font-mono);letter-spacing:.04em;padding:3px 10px;border-radius:999px;border:1px solid var(--border);background:var(--secondary);color:var(--muted)}
-.pill.done{background:var(--ok-bg);color:var(--ok);border-color:transparent}
-.pill.wait{background:var(--amber-bg);color:#7a5d00;border-color:transparent}
-.stage.done{border-color:rgba(0,111,85,.35)}
-.stage:not(:last-child)::after{content:"";position:absolute;right:-15px;top:50%;width:16px;border-top:2px dashed var(--ice)}
-.note{margin-top:18px;font-size:13px;color:var(--muted);display:flex;gap:8px;align-items:center}
-.note b{font-weight:600;color:var(--fg)}
 
-/* player + timeline */
-.player-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:20px;align-items:start}
-.video-box{background:var(--fg);border-radius:18px;overflow:hidden;aspect-ratio:16/9;position:relative;display:grid;place-items:center}
-.video-box video{width:100%;height:100%;object-fit:contain;display:none;background:#000}
-.video-box.has video{display:block}
-.video-box .empty{color:#cfe0f5;text-align:center;padding:24px;font-size:14px}
-.video-box.has .empty{display:none}
-.video-box .empty b{display:block;font:600 16px var(--font-head);color:#fff;margin-bottom:8px}
-.video-tools{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap;align-items:center}
-.video-tools input[type=text]{flex:1;min-width:180px;font:13px var(--font-mono);padding:9px 14px;border:1px solid var(--border);border-radius:999px;background:#fff;color:var(--fg)}
-.video-tools input:focus{outline:2px solid var(--ring);outline-offset:1px}
-.tl{margin-top:22px}
-.tl-title{display:flex;justify-content:space-between;font:500 12px var(--font-mono);color:var(--muted);margin-bottom:8px}
-.tl-bar{position:relative;height:54px;background:var(--secondary);border-radius:12px;overflow:hidden;cursor:pointer}
-.tl-pad{position:absolute;top:0;bottom:0;background:repeating-linear-gradient(135deg,rgba(214,171,50,.28) 0 6px,rgba(214,171,50,.14) 6px 12px)}
-.tl-seg{position:absolute;top:14px;height:26px;border-radius:6px;background:#fff;border:1px solid var(--border);transition:background .12s}
-.tl-seg:hover{background:var(--ice)}
-.tl-seg.flag{background:var(--primary);border-color:var(--primary)}
-.tl-seg.low{border-color:var(--amber)}
-.tl-seg.sel{outline:2px solid var(--fg);outline-offset:1px}
-.tl-play{position:absolute;top:0;bottom:0;width:2px;background:var(--bad);pointer-events:none}
-.legend{display:flex;gap:18px;flex-wrap:wrap;margin-top:10px;font-size:12.5px;color:var(--muted)}
-.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;border:1px solid var(--border);background:#fff}
-.legend i.f{background:var(--primary);border-color:var(--primary)}
-.legend i.p{background:repeating-linear-gradient(135deg,rgba(214,171,50,.5) 0 3px,rgba(214,171,50,.2) 3px 6px);border-color:transparent}
-.legend i.l{border-color:var(--amber)}
+/* ---------- team (section 00) ---------- */
+.team-hero{position:relative;overflow:hidden;padding:72px 0 0;background:linear-gradient(180deg,#d8e9f9 0%,#c4dcf5 50%,#9fc9ee 100%)}
+.team-hero .wrap{position:relative;z-index:1}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font:500 12px var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--primary);background:#fff;border:1px solid var(--border);border-radius:999px;padding:6px 14px}
+.eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px var(--ok-bg)}
+.wordmark{display:flex;flex-wrap:wrap;column-gap:.32em;margin:26px 0 12px;font-weight:700;line-height:1.05;
+  font-size:clamp(30px,calc(min(1112px,100vw - 48px) / (var(--n,9) * .95)),124px)}
+.wordmark .word{display:inline-flex;white-space:nowrap}
+.wordmark .ch{display:inline-block;opacity:0;transform:translateY(.4em);animation:rise .6s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--i) * 50ms);transition:color .15s,transform .15s}
+.wordmark .ch:hover{color:var(--sky);transform:translateY(-.08em) rotate(-5deg)}
+@keyframes rise{to{opacity:1;transform:none}}
+.tagline{max-width:780px;color:var(--muted);font-size:clamp(16px,2vw,20px)}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+/* flat snowflakes scattered over the hero (see initFlakes): each one bobs, turns slowly, grows on hover and spins on click */
+.flakes{position:absolute;inset:0;z-index:2;pointer-events:none}
+.flk{position:absolute;left:var(--x);top:var(--y);width:var(--s);height:var(--s);padding:0;background:none;border:0;cursor:pointer;pointer-events:auto;-webkit-tap-highlight-color:transparent;animation:flkBob var(--d) ease-in-out var(--dl) infinite alternate}
+.flk .in{display:block;width:100%;height:100%;transition:transform .25s}
+.flk:hover .in{transform:scale(1.18)}
+.flk .in.pop{animation:flkPop .7s cubic-bezier(.3,1.4,.5,1)}
+.flk img{display:block;width:100%;height:100%;pointer-events:none;user-select:none;-webkit-user-drag:none;filter:drop-shadow(0 3px 5px rgba(13,60,130,.22));animation:flkSpin var(--sp) linear infinite var(--dir)}
+@keyframes flkBob{from{transform:translateY(-7px)}to{transform:translateY(9px)}}
+@keyframes flkSpin{to{transform:rotate(360deg)}}
+@keyframes flkPop{0%{transform:scale(1) rotate(0)}45%{transform:scale(1.35) rotate(200deg)}100%{transform:scale(1) rotate(360deg)}}
+/* the terrain sits above the snow overlay (z-index 5), so flakes fall behind the hills */
+.terrain{position:relative;z-index:6;height:220px;margin-top:0;pointer-events:none}
 
-/* transcript */
-.tr-list{max-height:620px;overflow:auto;border:1px solid var(--border);border-radius:18px;background:#fff}
-.tr-row{display:grid;grid-template-columns:62px 1fr auto;gap:12px;padding:12px 16px;border-bottom:1px solid var(--border);cursor:pointer;align-items:start}
-.tr-row:last-child{border-bottom:0}
-.tr-row:hover{background:var(--atmos)}
-.tr-row.sel{background:var(--secondary)}
-.tr-row.now{box-shadow:inset 3px 0 0 var(--primary)}
-.tr-row .t{font:500 12px var(--font-mono);color:var(--muted);padding-top:3px}
-.tr-row .tx{font-size:15px}
-.tr-row .tx u{text-decoration:underline wavy var(--amber);text-underline-offset:3px}
-.tr-row .meta{font-size:12px;color:var(--muted);margin-top:2px}
-.tag{font:500 11px var(--font-mono);padding:3px 9px;border-radius:999px;background:var(--primary);color:#fff;white-space:nowrap}
-.tag.low{background:var(--amber-bg);color:#7a5d00}
-.filters{display:flex;gap:8px;margin-bottom:14px}
-.chip{font:500 13px var(--font-body);padding:6px 14px;border-radius:999px;border:1px solid var(--border);background:#fff;cursor:pointer;color:var(--muted)}
-.chip.on{background:var(--fg);color:#fff;border-color:var(--fg)}
+.about{max-width:680px;margin-bottom:32px}
+.about h2{font-size:clamp(24px,3.4vw,34px);margin:8px 0 12px}
+.about p{color:var(--muted)}
+.people{display:flex;flex-direction:column;gap:24px}
+#members{background:linear-gradient(180deg,#e9f3fc 0%,#d3e6f8 100%)}
+/* one horizontal glass card per member: avatar left, details right. overflow:hidden clips the snow overlay to the card */
+.person{position:relative;overflow:hidden;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:clamp(24px,3.6vw,44px);background:rgba(255,255,255,.36);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.95);box-shadow:0 10px 26px -18px rgba(13,83,175,.35);border-radius:20px;padding:clamp(24px,3.2vw,38px) clamp(26px,4vw,48px);transition:transform .18s,box-shadow .18s,border-color .18s}
+.person:hover{transform:translateY(-4px);box-shadow:0 14px 30px -14px rgba(13,83,175,.35);border-color:rgba(13,83,175,.35)}
+/* the Team Lead: same layout, with a blue edge and a darker avatar */
+.person.lead{background:rgba(255,255,255,.58);box-shadow:inset 4px 0 0 var(--primary),0 10px 26px -18px rgba(13,83,175,.35)}
+.person.lead:hover{box-shadow:inset 4px 0 0 var(--primary),0 14px 30px -14px rgba(13,83,175,.35)}
+.avatar{width:clamp(96px,11vw,136px);aspect-ratio:1;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:linear-gradient(135deg,var(--ice),var(--sky));color:#fff;font:700 clamp(28px,3vw,38px) var(--font-head);box-shadow:0 0 0 4px #fff}
+.person.lead .avatar{background:linear-gradient(135deg,var(--sky),var(--primary))}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.person .emoji{position:absolute;top:18px;right:20px;font-size:28px}
+.person .info{min-width:0;border-left:1px solid var(--border);padding-left:clamp(24px,3.6vw,44px);overflow-wrap:anywhere}
+.person h3{font-size:clamp(20px,2.2vw,25px);padding-right:40px}
+.person .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.person .pill.is-lead{background:var(--primary);border-color:var(--primary);color:var(--primary-fg)}
+.person .bio{font-size:15px;color:var(--muted);margin-top:12px}
+.person .highlight{margin-top:18px;padding-top:14px;border-top:1px dashed var(--border);font-size:14.5px}
+.person .highlight b{display:block;font:500 11px var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--primary);margin-bottom:2px}
+.person .links{display:flex;flex-wrap:wrap;gap:14px;margin-top:12px}
+.person .links a{font:500 12px var(--font-mono);color:var(--primary);text-decoration:none;border-bottom:1px solid var(--ice)}
+/* a card with a scene (pixel-ride.js, pixel-kitchen.js) wears its theme: the art fills the card, the text sits on cream */
+.person.themed{--px:3;--at:.8;grid-template-columns:auto minmax(0,376px);justify-content:start;min-height:330px;align-items:center;background:#9fc0d6;border:3px solid #3b2f2a;border-radius:12px;box-shadow:0 14px 30px -16px rgba(59,47,42,.55);color:#2c2420;-webkit-backdrop-filter:none;backdrop-filter:none;cursor:pointer}
+.person.themed:hover{border-color:#3b2f2a;box-shadow:0 18px 34px -16px rgba(59,47,42,.6)}
+.person.themed.lead{border-left:9px solid #c8871f}
+.person.themed::before{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(250,242,218,.95) 0,rgba(250,242,218,.92) 610px,rgba(250,242,218,0) 720px)}
+.person.themed>.avatar,.person.themed>.info,.person.themed>.emoji{z-index:2}
+.person.themed>.avatar,.person.themed>.info{position:relative}
+.person.themed .avatar{color:#fbf3dc;box-shadow:0 0 0 4px #fbf3dc,0 0 0 7px #3b2f2a}
+.person.themed .info{border-left:2px dashed rgba(59,47,42,.35)}
+.person.themed .pill{background:#33513c;border-color:#33513c;color:#fbf3dc}
+.person.themed .pill.is-lead{background:#c8871f;border-color:#c8871f;color:#211610}
+.person.themed .bio{color:#4d4038}
+.person.themed .highlight{border-top-color:rgba(59,47,42,.3)}
+.person.themed .highlight b,.person.themed .links a{color:#8a4b16}
+.person.themed .links a{border-bottom-color:#dca932}
+.person.themed .emoji{display:none}   /* the art takes its place */
+.person.themed h3{padding-right:0}
+.person.ride .avatar{background:linear-gradient(135deg,#66849a,#33513c)}
+.person.kitchen{background:#e9d9b8;grid-template-columns:auto minmax(0,376px);min-height:360px}
+.person.kitchen .avatar{background:linear-gradient(135deg,#bd8450,#6d4022)}
+.person.kitchen .pill:not(.is-lead){background:#1f5f6b;border-color:#1f5f6b}
+.person .avatar.photo{width:clamp(120px,17vw,200px);height:auto;aspect-ratio:auto;border-radius:16px}
+.person .avatar.photo img{height:auto;display:block}
+.person.themed.has-photo{gap:24px;padding-left:28px;padding-right:28px}
+.person.themed.has-photo .info{padding-left:26px}
+/* ---------- the problem (section 01): the guide says it, one expression at a time ---------- */
+#problem{min-height:calc(100vh - 60px);padding:16px 0;scroll-margin-top:60px;display:flex;flex-direction:column;justify-content:center}
+/* same width as the team cards (.wrap); on a short screen the picture loses some of its bottom so the buttons stay in view */
+#problem .wrap{width:100%}
+#problem .sec-head{margin-bottom:12px}
+#problem .sec-head h2{font-size:clamp(22px,2.8vw,30px);margin:4px 0 0}
+/* the frame holds the scene and, under it, the control bar */
+.pitch-frame{overflow:hidden;border:2px solid #232a40;border-radius:20px;background:#f7f7f4;box-shadow:0 5px 0 #232a40}
+.guide-nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 16px;border-top:2px solid #232a40}
+.steps-dots{display:flex;gap:6px}
+.steps-dots i{width:32px;height:18px;border:1.5px solid #232a40;border-radius:5px;background:#fff}
+.steps-dots i.done{background:#f4cf3a}
+.step-name{margin-right:auto;font:700 13px var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:#232a40}
+.guide-nav button{min-height:46px;padding:0 15px;white-space:nowrap;font:700 16px var(--font-body);color:#232a40;background:#fff;border:2px solid #232a40;border-radius:12px;box-shadow:0 3px 0 #232a40;cursor:pointer}
+.guide-nav button:active:not(:disabled){transform:translateY(3px);box-shadow:none}
+.guide-nav button.main{background:#232a40;color:#fff}
+.guide-nav button:disabled{opacity:.45;cursor:default}
 
-/* detail panel */
-.detail{position:sticky;top:80px}
-.detail h3{font-size:16px;margin:6px 0 12px}
-.detail .hi{font-size:18px;line-height:1.5;margin-bottom:14px}
-.kv{display:grid;grid-template-columns:110px 1fr;gap:6px 12px;font-size:14px;margin-bottom:14px}
-.kv dt{font:500 12px var(--font-mono);color:var(--muted);padding-top:2px;text-transform:uppercase;letter-spacing:.05em}
-.kv dd{margin:0}
-.q{background:var(--secondary);border-radius:12px;padding:12px 14px;font-weight:500;margin-bottom:14px}
-.pending{border:1.5px dashed var(--ice);border-radius:14px;padding:16px;color:var(--muted);font-size:14px;background:var(--atmos)}
-.pending b{color:var(--fg)}
-.finding{border-top:1px solid var(--border);padding-top:14px;margin-top:14px;font-size:14px}
-.finding .ans{font:600 15px var(--font-head);margin:4px 0 8px}
-.conf{font:500 11px var(--font-mono);padding:2px 9px;border-radius:999px}
-.conf.high{background:var(--ok-bg);color:var(--ok)} .conf.medium{background:var(--amber-bg);color:#7a5d00} .conf.low{background:#fde8e3;color:#b3341a}
-.ing-list{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
-.ing{border:1px solid var(--border);border-radius:12px;padding:8px 12px;font-size:13px;background:#fff}
-.ing b{display:block;font-weight:600}
-.ing span{color:var(--muted)}
-.finding ul{padding-left:18px;color:var(--muted)}
+/* Each picture (guide/scene-1.jpg to 4) is a whole scene, shown uncropped. What he says runs across the top of it,
+   above his head, with the tail pointing down at him (--l: how far across his head is). */
+.pitch{background:#2b1c14}
+.guide-col{position:relative;container-type:inline-size}
+.guide{position:relative;height:min(56cqw,max(360px,100vh - 232px))}
+.guide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;visibility:hidden}
+.guide img:nth-child(4){object-position:50% 80%}   /* close-up: keep the hands pointing down */
+.guide img.on{visibility:visible}
+.say{position:absolute;z-index:1;left:3cqw;right:3cqw;top:1.4cqw;height:10.6cqw;display:grid;place-content:center;padding:1cqw 3cqw;background:#fffdf6;color:#17100c;border:.5cqw solid #ff9d2e;border-radius:2.6cqw;font:700 2.8cqw/1.28 var(--font-head);text-align:center;box-shadow:0 0 0 .22cqw #17100c,0 .6cqw 2.4cqw rgba(23,16,12,.45)}
+.say.long{font-size:2.35cqw}
+/* for a picture where he is close up: the bubble stands beside him, not over his head */
+.say.side{right:auto;width:35cqw;top:4cqw;height:25cqw;padding:1.5cqw 2cqw;font-size:2.7cqw}
+.say.side::after{left:calc(100% + .5cqw);top:42%;border-width:1.8cqw 0 1.8cqw 3cqw;border-color:transparent transparent transparent #ff9d2e}
+.say em{font-style:normal;color:#c4520a;background:linear-gradient(transparent 62%,#ffe08a 62%)}
+.say i{font-style:normal;visibility:hidden}   /* the part not typed yet keeps its place */
+.say::after{content:'';position:absolute;left:calc(var(--l) * 100cqw - 3cqw);top:calc(100% + .5cqw);border-style:solid;border-width:2.3cqw 2.6cqw 0 0;border-color:#ff9d2e transparent transparent}
+.say.pop{animation:sayPop .35s cubic-bezier(.3,1.5,.5,1)}
+@keyframes sayPop{from{transform:scale(1.07)}}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
-/* recipe */
-.recipe-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:20px}
-.recipe-grid h3{font-size:17px;margin-bottom:14px}
-.ing-row{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14.5px}
-.ing-row:last-child{border:0}
-.ing-row .amt{font-family:var(--font-mono);font-size:13px;text-align:right}
-.src{font:500 10.5px var(--font-mono);padding:2px 8px;border-radius:999px;background:var(--secondary);color:var(--muted);margin-left:6px}
-.src.spoken{background:var(--ok-bg);color:var(--ok)} .src.suggested{background:var(--amber-bg);color:#7a5d00}
-.check{color:var(--bad);font-size:12px;margin-left:4px}
-.step{display:grid;grid-template-columns:44px 1fr;gap:12px;padding:14px 0;border-bottom:1px solid var(--border)}
-.step:last-child{border:0}
-.step .no{font:600 14px var(--font-head);color:var(--primary)}
-.step .go{font:500 11.5px var(--font-mono);background:var(--secondary);border:0;border-radius:999px;padding:3px 10px;cursor:pointer;margin-top:6px;color:var(--primary)}
-.step .go:hover{background:var(--ice)}
-.step .sub{font-size:13px;color:var(--muted);margin-top:4px}
+#flow{background:linear-gradient(180deg,#e9f3fc 0%,#d3e6f8 100%);min-height:calc(100vh - 60px);scroll-margin-top:60px;display:flex;flex-direction:column;justify-content:center;padding:20px 0}
+#flow .wrap{width:100%}
+#flow .sec-head{margin-bottom:14px}
+#flow .sec-head h2{font-size:clamp(22px,2.8vw,30px);margin:4px 0 0}
+
+.creds{margin-top:10px;font:500 12.5px var(--font-mono);color:var(--muted)}
+#result{padding:56px 0;scroll-margin-top:60px}
 
 /* footer */
 footer{padding:36px 0;color:var(--muted);font-size:13px}
 footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
-.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--fg);color:#fff;padding:12px 18px;border-radius:12px;font-size:14px;display:none;z-index:50;max-width:90vw}
 
+@media(max-width:1100px){
+  /* themed cards: text on top, and --scene pixels of art below it */
+  .person.themed{--at:.5;--scene:236px;--fade:56px;grid-template-columns:auto minmax(0,1fr);align-content:start;padding-bottom:var(--scene)}
+  .person.kitchen{--scene:312px;--fade:12px;grid-template-columns:auto minmax(0,1fr)}
+  .person.themed::before{background:linear-gradient(180deg,rgba(250,242,218,.95) 0,rgba(250,242,218,.92) calc(100% - var(--scene) - 12px),rgba(250,242,218,0) calc(100% - var(--scene) + var(--fade)))}
+}
+@media(max-width:760px){
+  /* a phone's picture is too small to write on, so the words go under it */
+  .say{position:static;height:auto;min-height:112px;margin:10px;padding:12px;font-size:16px;border-width:3px;border-radius:14px}
+  .say.long{font-size:14.5px}
+  .say.side{width:auto;height:auto;font-size:16px;padding:12px}
+  .say::after{display:none}
+  .guide{height:56cqw}
+  .guide-nav{justify-content:center;padding:10px;gap:8px}
+  .step-name{margin:0;width:100%;text-align:center}
+  .steps-dots{width:100%;justify-content:center}
+  .guide-nav button{padding:0 13px;font-size:14px}
+}
 @media(max-width:900px){
-  .facts,.pipe{grid-template-columns:1fr 1fr}
-  .player-grid,.recipe-grid{grid-template-columns:1fr}
-  .stage:not(:last-child)::after{display:none}
+  .flk{width:calc(var(--s) * .7);height:calc(var(--s) * .7)}
+  .flk:not(.m){display:none}
   nav .links{display:none}
-  .detail{position:static}
+}
+@media(max-width:560px){
+  .person{gap:14px;padding:18px 16px}
+  .avatar{width:56px;height:56px;font-size:18px;box-shadow:0 0 0 3px #fff}
+  .person .emoji{top:14px;right:14px;font-size:22px}
+  .person .info{border-left:0;padding-left:0}
+  .person h3{font-size:17px;padding-right:30px}
+  .person.themed{--px:2;--scene:170px;--fade:40px}
+  .person.kitchen{--scene:214px;--fade:8px}
+  .person.themed .info{border-left:0}
+  .person .avatar.photo{width:92px;border-radius:12px}
+  .person.themed.has-photo{gap:14px;padding-left:12px;padding-right:12px}
+  .person.themed.has-photo .info{padding-left:0}
+  .terrain{height:150px}
+}
+@media(prefers-reduced-motion:reduce){
+  .wordmark .ch{animation:none;opacity:1;transform:none}
+  .flk,.flk img,.flk .in,.say.pop{animation:none}
 }
 </style>
 </head>
@@ -176,305 +223,347 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 
 <nav>
   <div class="wrap">
-    <a class="brand" href="#top"><i>❄</i> Recipe Lens</a>
+    <a class="brand" href="#top"><i>❄</i> Andaaz Se</a>
     <div class="links">
-      <a href="#pipeline">Pipeline</a>
-      <a href="#moments">Moments</a>
-      <a href="#recipe">Recipe</a>
+      <a href="#members">Team</a>
+      <a href="#problem">Problem</a>
+      <a href="#flow">Solution</a>
+      <a href="#result">Result</a>
     </div>
-    <div class="spacer"></div>
-    <label class="btn ghost" for="vfile">Load video</label>
-    <a class="btn" href="#moments">View demo</a>
   </div>
 </nav>
 
-<header class="hero" id="top">
-  <span class="flake" style="top:30px;right:8%;font-size:64px">❄</span>
-  <span class="flake" style="top:150px;right:22%;font-size:28px">❄</span>
-  <span class="flake" style="bottom:30px;right:4%;font-size:40px">❄</span>
+<!-- 00 · TEAM: name, tagline, snow hills. Text comes from the TEAM object in the script. -->
+<section class="team-hero" id="top">
+  <div class="flakes" id="flakes"></div>
   <div class="wrap">
-    <div class="label">Amazon Winter Hack · Recipe extraction</div>
-    <h1>Cooking video,<br><span>complete recipe.</span></h1>
-    <p class="lead">Cooks say “add dry fruits” and “cook until it looks like this”. We read the transcript, find the moments where words are not enough, and let a vision model watch only those few seconds.</p>
-    <div class="facts" id="facts"></div>
-  </div>
-</header>
+    <span class="eyebrow"><i></i>Andaaz Se · by team No_Time</span>
+    <h1 class="wordmark" id="team-name"></h1>
+    <p class="tagline" id="team-tagline"></p>
+    <p class="creds">VIT Pune · Led the VOIC Hackathon 2025 winners · Srujana 2.0 runner-up, 2026</p>
 
-<section id="pipeline">
-  <div class="wrap">
-    <div class="sec-head">
-      <div class="label">01 · Pipeline</div>
-      <h2>Every stage saves a file. The page lights up as they land.</h2>
-      <p>Each step starts by itself when the previous one writes to S3.</p>
+    <div class="cta">
+      <a class="btn" href="#members">Meet the team</a>
     </div>
-    <div class="pipe" id="pipe"></div>
-    <div class="note"><span>⚠</span><span><b>Model:</b> Google Gemini is a stand-in. Amazon Bedrock is the plan once the account issue is fixed.</span></div>
+  </div>
+
+  <!-- pixel-art snow hills (pixel-terrain.js) -->
+  <div class="terrain" id="terrain" aria-hidden="true"></div>
+
+</section>
+
+<!-- 00 · THE TEAM: short intro on top, full-width horizontal member cards stacked below -->
+<section id="members">
+  <div class="wrap">
+    <div class="about">
+      <div class="label">00 · The team<span id="team-size"></span></div>
+      <h2>Meet the people behind Andaaz Se.</h2>
+      <p id="team-intro"></p>
+    </div>
+    <div class="people" id="people"></div>
   </div>
 </section>
 
-<section class="alt" id="moments">
+<!-- 01 · THE PROBLEM: the guide explains it. Lines and bubble positions are in the PITCH list in the script. -->
+<section id="problem" aria-labelledby="problem-title">
   <div class="wrap">
     <div class="sec-head">
-      <div class="label">02 · Moments that need the video</div>
-      <h2>Only a few seconds are watched.</h2>
-      <p>Blue blocks are sentences where the words were not enough. Striped areas are the 4 seconds before and after that the vision model sees.</p>
+      <div class="label">01 · The problem</div>
+      <h2 id="problem-title">Problem statement, explained.</h2>
     </div>
-
-    <div class="player-grid">
-      <div>
-        <div class="video-box" id="vbox">
-          <video id="video" controls playsinline></video>
-          <div class="empty"><b>No video loaded</b>Use “Load video” (top right) to pick <span class="mono">halwa_video_4.mp4</span>, or open this page with <span class="mono">?video=URL</span>.</div>
-        </div>
-        <div class="video-tools">
-          <input type="file" id="vfile" accept="video/*" hidden>
-          <input type="text" id="vurl" placeholder="…or paste a video URL (S3 presigned link)">
-          <button class="btn ghost" id="vgo">Load</button>
-        </div>
-
-        <div class="tl">
-          <div class="tl-title"><span>TIMELINE</span><span id="tl-time">0:00 / 0:00</span></div>
-          <div class="tl-bar" id="tl"></div>
-          <div class="legend">
-            <span><i class="f"></i>Needs video</span>
-            <span><i></i>Words were enough</span>
-            <span><i class="l"></i>Speech recogniser unsure</span>
-            <span><i class="p"></i>Clip sent to vision model</span>
-          </div>
-        </div>
-      </div>
-
-      <aside class="card detail" id="detail"></aside>
+    <div class="pitch-frame">
+    <div class="pitch">
+    <div class="guide-col">
+    <div class="guide" id="guide">
+      <img class="on" src="guide/scene-1.jpg" alt="">
+      <img src="guide/scene-2.jpg" alt="">
+      <img src="guide/scene-3.jpg" alt="">
+      <img src="guide/scene-4.jpg" alt="">
     </div>
-
-    <div style="margin-top:36px">
-      <div class="filters">
-        <button class="chip on" data-f="all">All sentences</button>
-        <button class="chip" data-f="flag">Needs video</button>
-        <button class="chip" data-f="low">Unsure words</button>
-      </div>
-      <div class="tr-list" id="tr"></div>
+    <span class="say" aria-hidden="true"></span>
+    </div>
+    <p class="sr-only">Cooking videos skip details. The cook says “thoda sa” or “add dry fruits”, and shows the rest without saying it. Andaaz Se watches the moments where words are not enough and writes a complete recipe.</p>
+    <p class="sr-only" id="pitch-text" aria-live="polite"></p>
+    </div>
+    <div class="guide-nav">
+      <span class="steps-dots" id="guide-dots" aria-hidden="true"></span>
+      <span class="step-name" id="guide-step"></span>
+      <button id="guide-restart" type="button" aria-label="Start over" title="Start over">↻</button>
+      <button id="guide-play" type="button">▶ Play it</button>
+      <button id="guide-back" type="button">‹ Back</button>
+      <button class="main" id="guide-next" type="button">Next ›</button>
+    </div>
     </div>
   </div>
 </section>
 
-<section id="recipe">
+<!-- 02 · SOLUTION FLOW: drawn by pipeline-flow.js -->
+<section id="flow">
   <div class="wrap">
     <div class="sec-head">
-      <div class="label">03 · Final recipe</div>
-      <h2 id="recipe-title">Recipe for a first-timer</h2>
-      <p>Words and video lined up. Each amount shows where it came from, and doubtful ones are flagged.</p>
+      <div class="label">02 · Our solution</div>
+      <h2>Andaaz Se: the flow.</h2>
     </div>
-    <div id="recipe-body"></div>
+    <div id="pipeline"></div>
+  </div>
+</section>
+
+<!-- 03 · THE RESULT: drawn by result.js from files in data/ -->
+<section id="result">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="label">03 · The result</div>
+      <h2>From video to your kadhai.</h2>
+    </div>
+    <div id="recipe"></div>
   </div>
 </section>
 
 <footer>
   <div class="wrap">
-    <span>Recipe Lens · built for the Amazon Winter Hack</span>
-    <span class="mono">S3 · Transcribe · Lambda · Gemini</span>
+    <span>Andaaz Se · cooking video to recipe</span>
   </div>
 </footer>
-<div class="toast" id="toast"></div>
 
+<script src="pipeline-flow.js"></script>
+<script src="result.js"></script>
+<script src="pixel-snow.js"></script>
+<script src="pixel-terrain.js"></script>
+<script src="pixel-scene.js"></script>
+<script src="pixel-ride.js"></script>
+<script src="pixel-kitchen.js"></script>
 <script>
 const $ = s => document.querySelector(s);
-const PAD = 4;                       // seconds of video seen before and after a flagged sentence
-const DATA_DIR = 'data/';            // later: swap for your API Gateway URL
-const state = { sentences: [], duration: 0, sel: null, filter: 'all', vdo: null, recipe: null, job: '' };
-
-const fmt = t => `${Math.floor(t/60)}:${String(Math.floor(t%60)).padStart(2,'0')}`;
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const toast = m => { const t = $('#toast'); t.textContent = m; t.style.display = 'block'; setTimeout(() => t.style.display = 'none', 5000); };
+const safeUrl = u => /^https?:\/\//i.test(u || '') ? u : '';
 
-async function load(name) {
-  try { const r = await fetch(DATA_DIR + name); if (!r.ok) return null; return await r.json(); }
-  catch { return null; }
-}
-
-async function init() {
-  const [results, analysis, vdo, recipe] = await Promise.all(
-    ['results.json','analysis.json','vdoanalysis.json','recipe.json'].map(load));
-  if (!analysis && !results) {
-    toast('Could not load data/*.json. Serve this folder: python -m http.server 8000');
-  }
-  const base = results?.sentences || [];
-  const flags = new Map((analysis?.sentences || []).map(s => [s.id, s]));
-  const src = base.length ? base : (analysis?.sentences || []);
-  state.sentences = src.map(s => ({ ...s, ...(flags.get(s.id) || {}) }));
-  state.duration = Math.max(0, ...state.sentences.map(s => s.end)) + 1;
-  state.vdo = vdo; state.recipe = recipe;
-  state.job = (analysis || results || {}).job || '';
-  renderAll();
-  const q = new URLSearchParams(location.search).get('video');
-  if (q) setVideo(q);
-}
-
-/* ---------- derived numbers ---------- */
-function windows() {
-  const w = state.sentences.filter(s => s.needs_footage)
-    .map(s => [Math.max(0, s.start - PAD), Math.min(state.duration, s.end + PAD)]).sort((a,b) => a[0]-b[0]);
-  const merged = [];
-  for (const x of w) { const l = merged[merged.length-1]; if (l && x[0] <= l[1]) l[1] = Math.max(l[1], x[1]); else merged.push([...x]); }
-  return merged;
-}
-
-/* ---------- render ---------- */
-function renderAll() { renderFacts(); renderPipe(); renderTimeline(); renderTranscript(); renderDetail(); renderRecipe(); }
-
-function renderFacts() {
-  const S = state.sentences, flagged = S.filter(s => s.needs_footage).length;
-  const watched = windows().reduce((a,[x,y]) => a + (y-x), 0);
-  const unsure = S.reduce((a,s) => a + (s.low_confidence_words?.length || 0), 0);
-  const pct = state.duration ? Math.round(watched / state.duration * 100) : 0;
-  const cells = [
-    ['Sentences', S.length, 'from Amazon Transcribe'],
-    ['Need the video', flagged, `${S.length ? Math.round(flagged/S.length*100) : 0}% of the sentences`],
-    ['Video watched', `${Math.round(watched)}s`, `of ${Math.round(state.duration)}s · ${pct}%`],
-    ['Unsure words', unsure, 'low-confidence speech'],
-  ];
-  $('#facts').innerHTML = cells.map(([k,v,s]) => `<div class="fact"><div class="k">${k}</div><div class="v">${v}</div><div class="s">${s}</div></div>`).join('');
-}
-
-function renderPipe() {
-  const haveTr = state.sentences.length > 0;
-  const haveA = state.sentences.some(s => 'needs_footage' in s);
-  const stages = [
-    ['Amazon Transcribe', 'Speech to timed words, Hindi-English.', 'transcripts/', haveTr],
-    ['Lambda 1', 'Words to sentences. Decides which moments need the video.', 'results/ · analysis/', haveA],
-    ['Lambda 2', 'Vision model watches only the flagged clips, 4 s either side.', 'vdoanalysis/', !!state.vdo],
-    ['Recipe agent', 'Lines up words and video into a recipe a first-timer can follow.', 'recipes/', !!state.recipe],
-  ];
-  $('#pipe').innerHTML = stages.map(([t,d,o,done],i) => `
-    <div class="stage ${done?'done':''}">
-      <span class="pill ${done?'done':'wait'}">${done?'DONE':'WAITING'}</span>
-      <div class="n">0${i+1}</div><h3>${t}</h3><p>${d}</p><div class="out">${o}</div>
-    </div>`).join('');
-}
-
-function renderTimeline() {
-  const D = state.duration || 1, pc = t => (t / D * 100) + '%';
-  let h = '';
-  for (const [a,b] of windows()) h += `<div class="tl-pad" style="left:${pc(a)};width:${(b-a)/D*100}%"></div>`;
-  for (const s of state.sentences) {
-    const cls = ['tl-seg', s.needs_footage ? 'flag' : '', (s.low_confidence_words?.length) ? 'low' : '', state.sel === s.id ? 'sel' : ''].join(' ');
-    h += `<div class="${cls}" data-id="${s.id}" title="${fmt(s.start)} · ${esc(s.text)}" style="left:${pc(s.start)};width:${Math.max((s.end-s.start)/D*100,.6)}%"></div>`;
-  }
-  h += `<div class="tl-play" id="play" style="left:0"></div>`;
-  $('#tl').innerHTML = h;
-  $('#tl-time').textContent = `0:00 / ${fmt(D)}`;
-}
-
-function renderTranscript() {
-  const f = state.filter;
-  const rows = state.sentences.filter(s => f === 'all' || (f === 'flag' && s.needs_footage) || (f === 'low' && s.low_confidence_words?.length));
-  $('#tr').innerHTML = rows.map(s => {
-    let tx = esc(s.text);
-    for (const w of (s.low_confidence_words || [])) tx = tx.split(esc(w)).join(`<u>${esc(w)}</u>`);
-    const tags = (s.needs_footage ? '<span class="tag">NEEDS VIDEO</span>' : '') ||
-                 (s.low_confidence_words?.length ? '<span class="tag low">UNSURE</span>' : '');
-    return `<div class="tr-row ${state.sel===s.id?'sel':''}" data-id="${s.id}">
-      <div class="t">${fmt(s.start)}</div>
-      <div><div class="tx">${tx}</div>${s.question ? `<div class="meta">❓ ${esc(s.question)}</div>` : ''}</div>
-      <div>${tags}</div></div>`;
-  }).join('') || '<div class="tr-row"><div></div><div class="meta">Nothing here.</div></div>';
-}
-
-function visualFor(id) { return state.vdo?.sections?.find(x => x.id === id); }
-
-function renderDetail() {
-  const s = state.sentences.find(x => x.id === state.sel) || state.sentences.find(x => x.needs_footage);
-  const el = $('#detail');
-  if (!s) { el.innerHTML = '<div class="label">Select a moment</div><p class="note">Click a block on the timeline.</p>'; return; }
-  const sec = visualFor(s.id);
-  let body = '';
-  if (s.needs_footage) {
-    body += s.question ? `<div class="label">Question for the vision model</div><div class="q" style="margin-top:6px">${esc(s.question)}</div>` : '';
-    if (sec?.visual) body += renderVisual(sec.visual);
-    else if (sec?.error) body += `<div class="pending"><b>Clip failed.</b> ${esc(sec.error)}</div>`;
-    else body += `<div class="pending"><b>Waiting for Lambda 2.</b> Put its output in <span class="mono">dashboard/data/vdoanalysis.json</span> and the answer shows here.</div>`;
-  } else {
-    body += `<div class="pending">Words were clear here, so the video was not needed.</div>`;
-  }
-  el.innerHTML = `
-    <div class="label">Sentence ${s.id} · ${fmt(s.start)}–${fmt(s.end)}</div>
-    <h3 class="hi">${esc(s.text)}</h3>
-    <dl class="kv">
-      ${s.reason ? `<dt>Why flagged</dt><dd>${esc(s.reason)}</dd>` : ''}
-      ${s.needs_footage ? `<dt>Clip</dt><dd class="mono">${fmt(Math.max(0,s.start-PAD))}–${fmt(s.end+PAD)} (${Math.round(s.end-s.start+2*PAD)}s)</dd>` : ''}
-      ${s.min_confidence != null ? `<dt>Speech conf.</dt><dd class="mono">${Math.round(s.min_confidence*100)}% lowest word</dd>` : ''}
-      ${(s.low_confidence_words||[]).length ? `<dt>Unsure words</dt><dd>${s.low_confidence_words.map(esc).join(', ')}</dd>` : ''}
-    </dl>${body}`;
-}
-
-function renderVisual(v) {
-  const ings = (v.ingredients || []).map(i => `<div class="ing"><b>${esc(i.name)}</b><span>${[i.form, i.color, i.estimated_amount].filter(Boolean).map(esc).join(' · ')}</span></div>`).join('');
-  const fa = v.food_appearance || {};
-  return `<div class="finding">
-    <span class="conf ${esc(v.confidence)}">${esc((v.confidence||'').toUpperCase())} CONFIDENCE</span>
-    <div class="ans">${esc(v.answer)}</div>
-    ${ings ? `<div class="label">Ingredients seen</div><div class="ing-list">${ings}</div>` : ''}
-    <dl class="kv">
-      ${fa.color ? `<dt>Colour</dt><dd>${esc(fa.color)}</dd>` : ''}
-      ${(fa.texture||[]).length ? `<dt>Texture</dt><dd>${fa.texture.map(esc).join(', ')}</dd>` : ''}
-      ${fa.consistency && fa.consistency !== 'not_visible' ? `<dt>Consistency</dt><dd>${esc(fa.consistency)}</dd>` : ''}
-      ${(v.doneness_cues||[]).length ? `<dt>Done when</dt><dd>${v.doneness_cues.map(esc).join('; ')}</dd>` : ''}
-    </dl>
-    ${(v.uncertain||[]).length ? `<div class="label" style="color:#7a5d00">Could not identify</div><ul>${v.uncertain.map(u => `<li>${esc(u)}</li>`).join('')}</ul>` : ''}
-  </div>`;
-}
-
-function renderRecipe() {
-  const r = state.recipe, el = $('#recipe-body');
-  if (!r) {
-    el.innerHTML = `<div class="pending"><b>No recipe yet.</b> The recipe agent writes <span class="mono">recipes/&lt;video&gt;.json</span>. Save a copy as <span class="mono">dashboard/data/recipe.json</span> and the ingredients, steps and tips appear here, with each step linked to its moment in the video.</div>`;
-    return;
-  }
-  $('#recipe-title').textContent = r.title || 'Recipe';
-  const ings = r.ingredients.map(i => `<div class="ing-row"><div>${esc(i.name)}<span class="src ${esc(i.amount_source)}">${esc(i.amount_source)}</span>${i.needs_check ? '<span class="check">⚠ check</span>' : ''}${i.note ? `<div class="sub" style="font-size:12.5px;color:var(--muted)">${esc(i.note)}</div>` : ''}</div><div class="amt">${esc(i.amount)}</div></div>`).join('');
-  const steps = r.steps.map((s,i) => `<div class="step"><div class="no">${String(i+1).padStart(2,'0')}</div><div>
-    <div>${esc(s.instruction)}</div>
-    ${s.cooking_time ? `<div class="sub">⏱ ${esc(s.cooking_time)} <span class="src ${esc(s.time_source)}">${esc(s.time_source||'')}</span></div>` : ''}
-    ${s.look_for ? `<div class="sub">👀 ${esc(s.look_for)}</div>` : ''}
-    <button class="go" data-t="${s.video_time}">▶ ${fmt(s.video_time)}</button></div></div>`).join('');
-  const tips = (r.tips||[]).length ? `<div class="card" style="margin-top:20px"><h3>Tips from the cook</h3>${r.tips.map(t => `<p style="margin-bottom:8px">• ${esc(t.text)}</p>`).join('')}</div>` : '';
-  el.innerHTML = `<div class="recipe-grid"><div class="card"><h3>Ingredients</h3>${ings}</div><div class="card"><h3>Steps</h3>${steps}</div></div>${tips}`;
-}
-
-/* ---------- video + interaction ---------- */
-const video = $('#video');
-function setVideo(url) { video.src = url; $('#vbox').classList.add('has'); }
-function seek(t) { if (video.src) { video.currentTime = t; video.play().catch(()=>{}); } else toast('Load the video first to jump to this moment.'); }
-function select(id) {
-  state.sel = id; renderTimeline(); renderTranscript(); renderDetail();
-  const s = state.sentences.find(x => x.id === id);
-  if (s && video.src) video.currentTime = Math.max(0, s.start - (s.needs_footage ? PAD : 0));
-}
-
-$('#vfile').onchange = e => { const f = e.target.files[0]; if (f) setVideo(URL.createObjectURL(f)); };
-$('#vgo').onclick = () => { const u = $('#vurl').value.trim(); if (u) setVideo(u); };
-$('#tl').onclick = e => {
-  const seg = e.target.closest('.tl-seg');
-  if (seg) return select(+seg.dataset.id);
-  const r = $('#tl').getBoundingClientRect(); seek((e.clientX - r.left) / r.width * state.duration);
-};
-$('#tr').onclick = e => { const row = e.target.closest('.tr-row'); if (row?.dataset.id) select(+row.dataset.id); };
-document.querySelector('.filters').onclick = e => {
-  const c = e.target.closest('.chip'); if (!c) return;
-  document.querySelectorAll('.chip').forEach(x => x.classList.toggle('on', x === c));
-  state.filter = c.dataset.f; renderTranscript();
-};
-$('#recipe-body').onclick = e => { const b = e.target.closest('.go'); if (b) { location.hash = '#moments'; seek(+b.dataset.t); } };
-
-video.ontimeupdate = () => {
-  const t = video.currentTime, D = state.duration || 1;
-  const p = $('#play'); if (p) p.style.left = (t / D * 100) + '%';
-  $('#tl-time').textContent = `${fmt(t)} / ${fmt(D)}`;
-  const now = state.sentences.find(s => t >= s.start && t <= s.end);
-  document.querySelectorAll('.tr-row').forEach(r => r.classList.toggle('now', now && +r.dataset.id === now.id));
+/* ---------- team: edit this block, the page fills itself in ---------- */
+const TEAM = {
+  name: 'No_Time',
+  tagline: 'We turn cooking videos into recipes, even when the cook just says “thoda sa”.',
+  intro: 'Two final-year B.Tech students in AI from Vishwakarma Institute of Technology, Pune.',
+  // One card each; the member with lead: true gets the Team Lead card and is listed first.
+  // scene: 'kitchen' or 'ride' gives a card an animated theme (optional).
+  // photo: a file or URL (optional). resume / github / linkedin: full https:// links (optional).
+  members: [
+    { name: 'Rounak Sondawale', role: 'AI/ML Engineer', lead: true, emoji: '🧑‍🍳',
+      bio: 'Builds computer vision and LLM/RAG systems, from model training to FastAPI apps.', scene: 'kitchen',
+      highlight: 'Led the team that won VOIC Hackathon 2025 (₹2 Lakh).', photo: 'photos/rounak.jpg',
+      resume: 'https://drive.google.com/file/d/1nLUMC6118xntUmMXVKokxLiHvwGgdwiy/view?usp=drive_link',
+      github: 'https://github.com/Rounaksondawale', linkedin: 'https://www.linkedin.com/in/rounaksondawale/' },
+    { name: 'Rajeshwar Chintawar', role: 'Mobile & Backend Developer', emoji: '🏍️', scene: 'ride',
+      bio: 'Builds Android and React Native apps with Node.js backends.',
+      highlight: 'Runner-up, Srujana 2.0 Hackathon 2026.', photo: 'photos/rajeshwar.jpg',
+      resume: 'https://drive.google.com/file/d/1idvDNczqQ7REQiWkF4sW5vqRx1lG60b7/view?usp=sharing',
+      github: 'https://github.com/Rajeshwar162004', linkedin: 'https://www.linkedin.com/in/rajeshwar-chintawar-91a5752b7/' },
+  ],
 };
 
-init();
+function renderTeam() {
+  const chars = [...TEAM.name.trim()];
+  let i = 0;
+  const h = $('#team-name');
+  h.setAttribute('aria-label', TEAM.name);
+  h.style.setProperty('--n', chars.length || 1);
+  h.innerHTML = TEAM.name.trim().split(/\s+/).map(w =>
+    `<span class="word" aria-hidden="true">${[...w].map(c => `<span class="ch" style="--i:${i++}">${esc(c)}</span>`).join('')}</span>`).join('');
+  $('#team-tagline').textContent = TEAM.tagline;
+  $('#team-intro').textContent = TEAM.intro;
+  const n = TEAM.members.length;
+  $('#team-size').textContent = ` · ${n} ${n === 1 ? 'person' : 'people'}`;
+
+  const initials = name => name.split(/\s+/).map(x => x[0] || '').slice(0, 2).join('').toUpperCase();
+  const leadFirst = [...TEAM.members].sort((a, b) => !!b.lead - !!a.lead);
+  $('#people').innerHTML = leadFirst.map(m => {
+    const links = [['Resume', m.resume], ['GitHub', m.github], ['LinkedIn', m.linkedin]].filter(([, u]) => safeUrl(u))
+      .map(([t, u]) => `<a href="${esc(safeUrl(u))}" target="_blank" rel="noopener">${t}</a>`).join('');
+    return `<article class="person${m.lead ? ' lead' : ''}${m.scene ? ` themed ${esc(m.scene)}` : ''}${m.photo ? ' has-photo' : ''}">
+      <span class="emoji" aria-hidden="true">${esc(m.emoji)}</span>
+      <div class="avatar${m.photo ? ' photo' : ''}">${m.photo ? `<img src="${esc(m.photo)}" alt="${esc(m.name)}">` : esc(initials(m.name))}</div>
+      <div class="info">
+        <h3>${esc(m.name)}</h3>
+        <div class="tags">${m.lead ? '<span class="pill is-lead">Team Lead</span>' : ''}<span class="pill">${esc(m.role)}</span></div>
+        <p class="bio">${esc(m.bio)}</p>
+        <div class="highlight"><b>Highlight</b>${esc(m.highlight)}</div>
+        ${links ? `<div class="links">${links}</div>` : ''}
+      </div>
+    </article>`;
+  }).join('');
+}
+
+/* ================= 3D snowflakes in the team hero =================
+   Each flake is a cartoon snowflake painted from code (no image files). Seven copies of it are
+   stacked in depth so it has thickness. It tilts towards the pointer, floats, turns slowly in its
+   own plane, and spins once when clicked or tapped. */
+const SPR = 192;                                    // sprite size in pixels
+const COL = { outline: '#0c1a34', fill: '#2784d5', light: '#bfe3ff', tip: '#ffffff' };
+const sprites = {};
+
+/* One snowflake with six arms, painted in layers (outline, colour, shine, white tips). Three shapes. */
+function makeSprite(type) {
+  if (sprites[type]) return sprites[type];
+  const pal = COL, c = document.createElement('canvas');
+  c.width = c.height = SPR;
+  const g = c.getContext('2d');
+  g.translate(SPR / 2, SPR / 2);
+  g.lineCap = g.lineJoin = 'round';
+  const L = SPR * .39, W = SPR * (type === 2 ? .072 : .045), O = SPR * .023;   // arm length, arm width, outline
+
+  // one arm pointing up: a spine, thinner twigs on both sides, a white tip, and for type 1 a diamond
+  const spine = new Path2D(), twigs = new Path2D(); let tip = null, poly = null;
+  const twig = (t, b) => {
+    const y = -L * t, bx = L * b, by = y - L * b * .95;
+    twigs.moveTo(0, y); twigs.lineTo(-bx, by); twigs.moveTo(0, y); twigs.lineTo(bx, by);
+  };
+  spine.moveTo(0, 0);
+  if (type === 0) {                                  // fern: long spine, two pairs of twigs
+    spine.lineTo(0, -L); tip = [0, -L, W * 1.05]; twig(.42, .27); twig(.72, .18);
+  } else if (type === 1) {                           // diamond: short spine capped with a diamond
+    spine.lineTo(0, -L * .74); twig(.36, .27);
+    poly = new Path2D();
+    poly.moveTo(0, -L * .68); poly.lineTo(L * .15, -L * .88); poly.lineTo(0, -L * 1.08); poly.lineTo(-L * .15, -L * .88); poly.closePath();
+  } else {                                           // chunky: fat spine, round tip, one pair of twigs
+    spine.lineTo(0, -L * .84); tip = [0, -L * .84, W * 1.2]; twig(.46, .27);
+  }
+  const Wt = W * .78;                                // twigs are a little thinner than the spine
+  const arms = fn => { for (let k = 0; k < 6; k++) { g.save(); g.rotate(k * Math.PI / 3); fn(); g.restore(); } };
+  const dot = (grow, color) => {
+    if (!tip) return;
+    g.fillStyle = color;
+    arms(() => { g.beginPath(); g.arc(tip[0], tip[1], tip[2] + grow, 0, 7); g.fill(); });
+  };
+
+  g.strokeStyle = pal.outline;                                                                    // 1. outline
+  g.lineWidth = W + 2 * O; arms(() => g.stroke(spine));
+  g.lineWidth = Wt + 2 * O; arms(() => g.stroke(twigs));
+  dot(O, pal.outline);
+  if (poly) { g.fillStyle = pal.outline; g.lineWidth = 2 * O; arms(() => { g.fill(poly); g.stroke(poly); }); }
+  g.beginPath(); g.arc(0, 0, W * 1.6 + O, 0, 7); g.fillStyle = pal.outline; g.fill();
+  g.strokeStyle = pal.fill;                                                                       // 2. colour
+  g.lineWidth = W; arms(() => g.stroke(spine));
+  g.lineWidth = Wt; arms(() => g.stroke(twigs));
+  g.beginPath(); g.arc(0, 0, W * 1.6, 0, 7); g.fillStyle = pal.fill; g.fill();
+  g.save(); g.translate(-W * .15, -W * .15);                                                      // 3. shine, up and left
+  g.strokeStyle = pal.light; g.lineWidth = W * .32; arms(() => g.stroke(spine));
+  g.lineWidth = Wt * .3; arms(() => g.stroke(twigs)); g.restore();
+  dot(0, pal.tip);                                                                                // 4. white tips and centre
+  if (poly) { g.fillStyle = pal.tip; arms(() => g.fill(poly)); }
+  g.beginPath(); g.arc(0, 0, W * .75, 0, 7); g.fillStyle = pal.tip; g.fill();
+  return sprites[type] = c;
+}
+
+/* Flat snowflakes spread over the hero, all with the same pattern (FLAKE_SHAPE: 0 fern, 1 diamond tips, 2 chunky).
+   Each row: x% , y% (of the hero), size in px, bob seconds, head start in seconds (so they are not in step),
+   seconds per turn, and 1 if it also shows on a phone. */
+const FLAKE_SHAPE = 1;
+const FLAKES = [
+  [ 7,  2, 34, 5.2, 0.0, 26, 1], [30,  5, 50, 4.4, 1.7, 34, 1], [50,  3, 28, 6.0, 3.1, 22, 1],
+  [68, 12, 58, 5.0, 0.9, 40, 0], [86,  4, 40, 4.1, 2.4, 28, 1], [92, 28, 52, 5.6, 1.2, 36, 0],
+  [80, 46, 34, 4.8, 3.6, 24, 0], [47, 60, 26, 6.2, 0.4, 30, 0], [66, 30, 44, 4.6, 2.9, 38, 0],
+  [24, 53, 24, 5.4, 1.5, 20, 0],
+];
+function initFlakes() {
+  const url = makeSprite(FLAKE_SHAPE).toDataURL();
+  $('#flakes').innerHTML = FLAKES.map(([x, y, s, d, dl, sp, m], i) =>
+    `<button class="flk${m ? ' m' : ''}" aria-label="Spin the snowflake" style="--x:${x}%;--y:${y}%;--s:${s}px;--d:${d}s;--dl:-${dl}s;--sp:${sp}s;--dir:${i % 2 ? 'reverse' : 'normal'}">` +
+    `<span class="in"><img alt="" draggable="false" src="${url}"></span></button>`).join('');
+  document.querySelectorAll('.flk').forEach(b => b.addEventListener('click', () => {
+    const el = b.firstElementChild;
+    el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop');       // restart the spin
+  }));
+}
+
+/* ---------- the problem, told by the guide ---------- */
+/* One line per picture (guide/scene-1.jpg to 4). at: where his head is, in % of the picture's width from its left. hot: the words to highlight. */
+const PITCH = [
+  { say: 'Hey, foodies! We’re team No_Time.',                                                                  at: 44, name: 'Hello', hot: 'No_Time' },
+  { say: 'Ever wondered why Dadi’s food is so tasty, but ours isn’t, even after following everything step by step?', at: 44, name: 'The question', hot: 'Dadi’s food' },
+  { say: 'Maybe we miss the little details she never says out loud!',                                           at: 39, name: 'The reason', hot: 'little details' },
+  { say: 'Our solution “Andaaz Se” catches them. See its flow below!',                                          at: 42, side: true, name: 'Our solution', hot: '“Andaaz Se”' },
+];
+function initGuide() {
+  const guide = $('#guide'), pics = guide.querySelectorAll('img'), say = $('.say');
+  const next = $('#guide-next'), restart = $('#guide-restart'), back = $('#guide-back'), play = $('#guide-play');
+  let playing = false, auto = 0;                  // the lines move on by themselves; Pause or Back stops that
+  const two = n => String(n).padStart(2, '0');
+  const last = () => k === PITCH.length - 1;
+  const setPlaying = on => { playing = on; clearTimeout(auto); play.textContent = on ? '❚❚ Pause' : '▶ Play it'; };
+  const ready = () => {                           // the whole line is on screen
+    next.disabled = false;
+    if (playing) auto = setTimeout(() => { if (last()) setPlaying(false); else show(k + 1); }, 2500);
+  };
+  let k = 0, timer = 0, started = false;
+  /* The line types itself out, and Next unlocks when it is complete. */
+  const show = i => {
+    k = i;
+    pics.forEach((p, n) => p.classList.toggle('on', n === i));
+    const { say: text, at: l, hot } = PITCH[i];
+    say.style.setProperty('--l', l / 100);
+    say.classList.toggle('side', !!PITCH[i].side);
+    say.classList.toggle('long', text.length > 70);                        // smaller letters for a long line
+    const from = text.indexOf(hot), to = from + hot.length;
+    /* the text between two positions, with the highlighted words wrapped */
+    const part = (a, b) => [[0, from], [from, to], [to, text.length]].map(([x, y], n) => {
+      const piece = esc(text.slice(Math.max(a, x), Math.max(a, Math.min(b, y))));
+      return n === 1 && piece ? `<em>${piece}</em>` : piece;
+    }).join('');
+    say.classList.remove('pop'); void say.offsetWidth; say.classList.add('pop');
+    $('#pitch-text').textContent = text;                                  // screen readers get the whole line at once
+    next.textContent = last() ? 'See the flow ↓' : 'Next ›';
+    back.disabled = i === 0;
+    $('#guide-dots').innerHTML = PITCH.map((_, n) => `<i${n <= i ? ' class="done"' : ''}></i>`).join('');
+    $('#guide-step').textContent = `${two(i + 1)}/${two(PITCH.length)} ${PITCH[i].name}`;
+    clearTimeout(timer);
+    clearTimeout(auto);
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let c = still ? text.length : 0;
+    next.disabled = !still;
+    const type = () => {
+      say.innerHTML = `<span>${part(0, c)}<i>${part(c, text.length)}</i></span>`;
+      if (c++ < text.length) timer = setTimeout(type, 42);
+      else ready();
+    };
+    type();
+  };
+  next.addEventListener('click', () => {
+    if (!last()) return show(k + 1);
+    setPlaying(false);
+    $('#flow').scrollIntoView();
+  });
+  back.addEventListener('click', () => { setPlaying(false); show(k - 1); });
+  restart.addEventListener('click', () => { setPlaying(true); show(0); });
+  play.addEventListener('click', () => {
+    if (playing) return setPlaying(false);
+    setPlaying(true);
+    started = true;
+    show(last() ? 0 : k);
+  });
+  new IntersectionObserver((es, io) => {                                  // start typing once it is on screen
+    if (!started && es[es.length - 1].isIntersecting) { started = true; setPlaying(!matchMedia('(prefers-reduced-motion: reduce)').matches); show(0); io.disconnect(); }
+  }, { threshold: .4 }).observe(guide);
+}
+
+renderTeam();
+initFlakes();
+initGuide();
+PipelineFlow('#pipeline');
+RecipeResult('#recipe');
+
+/* Snow hills along the bottom of the hero (see pixel-terrain.js). */
+new PixelTerrain('#terrain');
+
+/* Pixel snow (see pixel-snow.js). One overlay on the hero, where snow piles on the team name, the label and the button
+   (the flakes then fall behind the hills), and one on each member card, where it piles on the avatar, the emoji and the
+   card floor. prefill gives each pile a light start so the page is not bare on load. */
+const snows = [
+  new PixelSnow('.team-hero', { ground: false, ledges: ['.eyebrow', '.cta .btn'], glyphs: ['.wordmark .ch'], ledgeDepth: 4, glyphDepth: 5, melt: .4, density: .75, maxFlakes: 200, prefill: .35, wipe: 8 }),
+  ...PixelSnow.mount('.person:not(.themed)', { maxDepth: 5, ledgeDepth: 3, ledges: ['.avatar', '.emoji'], prefill: .35, wipe: 6 }),
+];
+/* The animated themes behind the cards that ask for one (see pixel-ride.js and pixel-kitchen.js). */
+PixelRide.mount('.person.ride');
+PixelKitchen.mount('.person.kitchen');
+
+if (document.fonts) document.fonts.ready.then(() => snows.forEach(s => s.refresh()));   // re-measure once the fonts have loaded
 </script>
 </body>
 </html>

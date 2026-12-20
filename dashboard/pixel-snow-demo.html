@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PixelSnow demo</title>
+<style>
+  body{margin:0;min-height:100vh;display:grid;place-items:center;font-family:system-ui,sans-serif;color:#0c1a34;
+       background:linear-gradient(160deg,#d6e9f9,#f3f9fe)}
+  /* The host. It needs position:relative (PixelSnow adds it if missing) and overflow:hidden so the
+     overlay is clipped to the card and to its rounded corners. */
+  .card{position:relative;overflow:hidden;width:min(400px,90vw);padding:64px 32px 44px;text-align:center;
+        border-radius:24px;background:rgba(255,255,255,.55);backdrop-filter:blur(10px);
+        border:1px solid rgba(255,255,255,.9);box-shadow:0 24px 40px -28px rgba(13,83,175,.5)}
+  .badge{width:88px;height:88px;margin:0 auto 18px;border-radius:50%;display:grid;place-items:center;font-size:42px;
+         background:linear-gradient(135deg,#a6d8fa,#2784d5)}
+  h1{margin:0 0 8px;font-size:26px}
+  p{margin:0 0 22px;color:#414e60}
+  button{font:600 15px system-ui;border:0;border-radius:999px;padding:11px 26px;background:#0d53af;color:#fff}
+</style>
+</head>
+<body>
+
+<div class="card" id="card">
+  <div class="badge">🏆</div>
+  <h1>Winter Cup</h1>
+  <p>Snow settles on the badge, on the button and on the floor of the card.</p>
+  <button>Claim it</button>
+</div>
+
+<script src="pixel-snow.js"></script>
+<script>
+  // One line to add snow to any card:
+  //   ledges   elements whose top edge should hold snow (the round badge gets a dome, the button a cap)
+  //   maxDepth tallest pile on the card floor, in canvas pixels (one canvas pixel = pixelScale screen pixels)
+  //   wipe     radius of the cursor brush: move the pointer over the card to sweep the snow away
+  // Add a query string to see it fast: ?fast makes it snow harder and fills the piles in seconds.
+  const fast = location.search.includes('fast');
+  new PixelSnow('#card', {
+    ledges: ['.badge', 'button'],
+    maxDepth: 7,
+    ledgeDepth: 4,
+    wipe: 8,
+    ...(fast ? { speed: 5, density: 2.5, melt: 0 } : {}),
+  });
+</script>
+</body>
+</html>

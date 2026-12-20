@@ -1,6 +1,6 @@
 # Architecture
 
-How Recipe Lens works from the inside: the pipeline, the S3 bucket, how the pieces find
+How Andaaz Se works from the inside: the pipeline, the S3 bucket, how the pieces find
 each other, and every file format. For setup steps see [DEPLOYMENT.md](DEPLOYMENT.md).
 
 ## The pipeline

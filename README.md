@@ -1,10 +1,10 @@
-# Recipe Lens: recipe extraction from cooking videos
+# Andaaz Se: recipe extraction from cooking videos
 
 Cooking videos skip details. The cook says "add dry fruits" without naming them, or
 "cook until it looks like this" without describing it. A transcript alone gives an
 incomplete recipe.
 
-Recipe Lens reads the transcript of a Hindi-English cooking video, finds the moments
+Andaaz Se reads the transcript of a Hindi-English cooking video, finds the moments
 where the words are not enough, and has a vision model watch only those few seconds
 of video. A recipe agent then lines up what the cook says with what the cook does and
 writes a recipe that someone cooking for the first time can follow.
@@ -86,9 +86,10 @@ Details: [docs/RECIPE_AGENT.md](docs/RECIPE_AGENT.md).
 
 ## Dashboard
 
-[dashboard/index.html](dashboard/index.html) is a single static page that shows the
-pipeline, a timeline of the flagged moments next to the video, the transcript, and the
-final recipe. It reads JSON files from `dashboard/data/`.
+[dashboard/index.html](dashboard/index.html) is a single static page. Right now it
+shows only the team section. The pipeline, a timeline of the flagged moments next to the video,
+the transcript and the final recipe are being added back one by one. The full version is in
+commit `e496479`, and it reads JSON files from `dashboard/data/`.
 
 ```
 cd dashboard
@@ -154,7 +155,7 @@ has run it there and checked the output. Update this table when you check.
 | `lambda_function.py` | Lambda 2 (the repo root, so be careful which file you edit) |
 | `visual_analysis/` | Lambda 3 |
 | `recipe_agent/` | Lambda 4, its `build.py`, `requirements.txt` and `calibration.json`. The `build/` folder and the `.zip` are generated and not committed. |
-| `dashboard/` | The static demo page and its sample data |
+| `dashboard/` | The static demo page, its sample data, and `pixel-snow.js` and `pixel-terrain.js`, reusable pixel-art snow and snow-hill components (the hills carry small animated props, and the snow has a demo page) |
 | `ai.py` | Small `ask(prompt)` helper for Gemini or Bedrock. No Lambda uses it. |
 | `play_video.py` | Opens a private S3 video in the browser through a presigned URL |
 | `res-1.json`, `res-2.json`, `res-3.json`, `halwa_video_4.mp4-6cf594d6.json` | Sample outputs saved from test runs of `halwa_video_4` |
