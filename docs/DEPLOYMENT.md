@@ -1,6 +1,6 @@
 # Deployment
 
-How to set up the AWS side of Recipe Lens, and how to fix the errors we have already hit.
+How to set up the AWS side of Andaaz Se, and how to fix the errors we have already hit.
 The Lambdas are edited in this repo and pasted into the AWS console. **A change in the repo
 does not reach AWS until someone pastes it and presses Deploy** (or uploads the zip, for
 Lambda 4).
