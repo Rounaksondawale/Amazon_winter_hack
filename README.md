@@ -86,10 +86,9 @@ Details: [docs/RECIPE_AGENT.md](docs/RECIPE_AGENT.md).
 
 ## Dashboard
 
-[dashboard/index.html](dashboard/index.html) is a single static page. Right now it
-shows only the team section. The pipeline, a timeline of the flagged moments next to the video,
-the transcript and the final recipe are being added back one by one. The full version is in
-commit `e496479`, and it reads JSON files from `dashboard/data/`.
+[dashboard/index.html](dashboard/index.html) is the web page: the team, the problem,
+the solution, a finished recipe with audio, and a form to upload your own video. `recipe_web`
+serves it in AWS. Run locally, it reads files from `dashboard/data/` and cannot upload.
 
 ```
 cd dashboard
@@ -121,14 +120,13 @@ has run it there and checked the output. Update this table when you check.
 
 | Part | In the repo | Confirmed in AWS |
 |---|---|---|
-| Lambda 1: start transcription | Yes | Not confirmed |
+| Lambda 1: start transcription | Yes | Working (full run on 2026-12-20) |
 | Amazon Transcribe | n/a | Working (sample transcripts in the repo) |
-| Lambda 2: transcript analysis | Yes | Working with Gemini (checked 2026-12-18) |
-| Lambda 3: visual analysis | Yes, with reference photos and word lists | Earlier versions ran; latest not confirmed |
-| Lambda 4: recipe agent | Yes | Not confirmed |
-| Dashboard | Yes, runs locally | Not deployed |
-| Spoken recipe (Amazon Polly) | Not built | |
-| Hosting the dashboard | Not built | |
+| Lambda 2: transcript analysis | Yes | Working (full run on 2026-12-20) |
+| Lambda 3: visual analysis | Yes, with reference photos and word lists | Working (full run on 2026-12-20), without reference photos |
+| Lambda 4: recipe agent | Yes | Working (full run on 2026-12-20) |
+| Lambda 5: spoken recipe (Amazon Polly) | Yes | Working (full run on 2026-12-20) |
+| Web page and upload (`recipe_web`) | Yes | Working (2026-12-20) |
 | Bedrock instead of Gemini | Not started | Blocked by the account issue |
 
 ## Known limitations
@@ -168,6 +166,7 @@ has run it there and checked the output. Update this table when you check.
 | File | Read it to |
 |---|---|
 | [docs/PROJECT_CONTEXT.md](docs/PROJECT_CONTEXT.md) | Get up to speed before working on the project: decisions, history, open problems |
+| [docs/SYSTEM_ARCHITECTURE.md](docs/SYSTEM_ARCHITECTURE.md) | See the whole system: all six Lambdas, the web page and how `recipe_web` is deployed |
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Understand the pipeline, the S3 layout and every file format |
 | [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) | Set up or update the AWS side, and fix common errors |
 | [docs/RECIPE_AGENT.md](docs/RECIPE_AGENT.md) | See how Lambda 4 builds and checks the recipe |

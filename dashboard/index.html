@@ -229,6 +229,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
       <a href="#problem">Problem</a>
       <a href="#flow">Solution</a>
       <a href="#result">Result</a>
+      <a href="#try">Try it</a>
     </div>
   </div>
 </nav>
@@ -319,6 +320,17 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   </div>
 </section>
 
+<!-- 04 · TRY IT: drawn by upload.js, works on the hosted page -->
+<section id="try" class="alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="label">04 · Try it</div>
+      <h2>Your video, your recipe.</h2>
+    </div>
+    <div id="try-it"></div>
+  </div>
+</section>
+
 <footer>
   <div class="wrap">
     <span>Andaaz Se · cooking video to recipe</span>
@@ -327,6 +339,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 
 <script src="pipeline-flow.js"></script>
 <script src="result.js"></script>
+<script src="upload.js"></script>
 <script src="pixel-snow.js"></script>
 <script src="pixel-terrain.js"></script>
 <script src="pixel-scene.js"></script>
@@ -548,6 +561,7 @@ initFlakes();
 initGuide();
 PipelineFlow('#pipeline');
 RecipeResult('#recipe');
+RecipeUpload('#try-it');
 
 /* Snow hills along the bottom of the hero (see pixel-terrain.js). */
 new PixelTerrain('#terrain');

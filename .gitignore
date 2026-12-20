@@ -3,3 +3,4 @@ __pycache__/
 .env
 recipe_agent/build/
 recipe_agent/*.zip
+recipe_web/*.zip

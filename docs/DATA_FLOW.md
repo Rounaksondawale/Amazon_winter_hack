@@ -33,9 +33,8 @@ flowchart TD
     L5 <-->|"text to mp3"| P["Amazon Polly"]
     L5 --> F5[("audio/job/<br/>ingredients.mp3, step-N.mp3, audio.json")]
 
-    F2a -.->|"not connected yet"| D["Dashboard"]
-    F4 -.->|"not connected yet"| D
-    F5 -.->|"not connected yet"| D
+    F4 --> D["Web page<br/>recipe_web"]
+    F5 --> D
 ```
 
 ## Step by step
@@ -51,11 +50,8 @@ creates it, and every later file carries it, so the files of one video stay toge
 | Lambda 4 | a `vdoanalysis/` file appears | `vdoanalysis/`, `analysis/`, the video, `reference/` | writes the recipe and checks it in code | `recipes/<job>.json`, `.md` |
 | Lambda 5 | a `recipes/` `.json` file appears | the recipe | rewrites each line in Hinglish and speaks it | `audio/<job>/` |
 
-## What is not connected yet
+## The web page
 
-- **Lambda 5** is on the `polly-audio` branch, not on `master`. Its S3 trigger is `recipes/` with
-  suffix `.json`, and its role needs `polly:SynthesizeSpeech`, read access to `recipes/*` and
-  write access to `audio/*`.
-- **The dashboard** shows only the team section at the moment, so it reads none of these files.
-  The full page at commit `e496479` read `results/`, `analysis/`, `vdoanalysis/` and `recipes/`
-  files copied by hand into `dashboard/data/`. No version of the page plays the audio.
+`recipe_web` (a Lambda with a Function URL) serves the page, gives the browser a temporary link to
+upload a video, and reads `recipes/` and `audio/` to show the result. See
+[SYSTEM_ARCHITECTURE.md](SYSTEM_ARCHITECTURE.md).
