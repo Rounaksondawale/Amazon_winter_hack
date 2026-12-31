@@ -4,6 +4,9 @@
 
 <a href="https://youtu.be/eHZDue490gc"><img src="./assets/card-video.svg" alt="Watch the Andaaz Se video on YouTube, 3 minutes" width="480"></a>
 
+
+
+
 Cooking videos skip details. The cook says "add dry fruits" without naming them, or
 "cook until it looks like this" without describing it. A transcript alone gives an
 incomplete recipe.
