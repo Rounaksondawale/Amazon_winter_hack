@@ -1,5 +1,9 @@
 # Andaaz Se: recipe extraction from cooking videos
 
+**[▶ Try the live demo](https://nzwuqqio4ix6tgpxe25qnppxpe0wuiwd.lambda-url.us-east-1.on.aws/)** · **[Watch the video (3 min)](https://youtu.be/eHZDue490gc)**
+
+<a href="https://youtu.be/eHZDue490gc"><img src="./assets/card-video.svg" alt="Watch the Andaaz Se video on YouTube, 3 minutes" width="480"></a>
+
 Cooking videos skip details. The cook says "add dry fruits" without naming them, or
 "cook until it looks like this" without describing it. A transcript alone gives an
 incomplete recipe.
